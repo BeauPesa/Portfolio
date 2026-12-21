@@ -375,7 +375,7 @@
   // arrows). The card follows the finger while the background color blends toward the next case study's; let go
   // past a quarter of the screen (or flick) and the card slides away and the next one slides in. Let go early and it
   // springs back. The outer 24px of the screen are left to the browser's own back/forward swipe.
-  var CASE_BG = { liteload: '#C2C2C2', walgreens: '#AFBFFD', ebay: '#B1CC72', cisco: '#80CCEC', urban: '#2C2A2F' };
+  var CASE_BG = { liteload: '#C2C2C2', walgreens: '#AFBFFD', ebay: '#B1CC72', cisco: '#80CCEC', urban: '#14161A' };
   var swipeEl = caseCard || (document.getElementById('case-dots') ? pageCard : null);   // the case studies, and the Creative Endeavors pages that have the dots (not the hub)
   if (swipeEl){
     var dotLinks = Array.prototype.slice.call(document.querySelectorAll('#case-dots a'));   // the order of the dots is the order of the loop
@@ -493,7 +493,7 @@
         // one calm colour bridge instead of flashing.
         var go = function(){
           if (isPhone.matches){
-            var col = { liteload:'rgb(194,194,194)', walgreens:'rgb(175,191,253)', ebay:'rgb(177,204,114)', cisco:'rgb(128,204,236)', urban:'rgb(44,42,47)' }[here];
+            var col = { liteload:'rgb(194,194,194)', walgreens:'rgb(175,191,253)', ebay:'rgb(177,204,114)', cisco:'rgb(128,204,236)', urban:'rgb(20,22,26)' }[here];
             if (col){
               var veilC = document.createElement('div');
               veilC.setAttribute('style', 'position:fixed;inset:0;z-index:2147483646;pointer-events:none;opacity:0;transition:opacity 0.18s ease;background:' + col);

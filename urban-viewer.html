@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urban design portfolio | Beau Pesa</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --ink:#101114; --paper:#F2F1EC; --bar:#22242B; --soft:rgba(255,255,255,.62); --accent:#ADD944;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper);font-family:'IBM Plex Sans',system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:calc(10px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) 10px calc(16px + env(safe-area-inset-left,0px));
+  background:var(--bar);border-bottom:1px solid rgba(255,255,255,.12)}
+header a,header button{font:inherit;color:var(--paper);text-decoration:none}
+.back{font-weight:500}
+.title{flex:1 1 220px;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:600;font-size:1.25rem;letter-spacing:.01em;color:var(--soft)}
+.tools{display:flex;gap:8px;align-items:center}
+.tools button,.tools a{min-height:36px;min-width:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;
+  background:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;cursor:pointer}
+.tools button:hover,.tools a:hover,.back:hover{color:var(--accent);border-color:var(--accent)}
+:is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main{padding:20px 0 calc(40px + env(safe-area-inset-bottom,0px))}
+#scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#pages{margin:0 auto;display:flex;flex-direction:column;gap:14px;padding:0 14px}
+.pg{background:#fff;position:relative;box-shadow:0 8px 24px -8px rgba(0,0,0,.6)}
+.pg canvas{display:block;width:100%;height:100%}
+.pg .n{position:absolute;right:8px;bottom:6px;font-size:.7rem;color:#777;pointer-events:none}
+#msg{padding:40px 20px;text-align:center;color:var(--soft)}
+#msg a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="urban.html">&larr; Urban Design</a>
+  <span class="title">Urban design and landscape architecture</span>
+  <div class="tools">
+    <button id="out" aria-label="Zoom out">&minus;</button>
+    <button id="in" aria-label="Zoom in">+</button>
+    <a href="urban-portfolio.pdf" target="_blank" rel="noopener">Open PDF</a>
+  </div>
+</header>
+<main>
+  <p id="msg" role="status">Loading the portfolio&hellip;</p>
+  <div id="scroller"><div id="pages"></div></div>
+</main>
+<noscript><p style="padding:20px;text-align:center"><a style="color:#ADD944" href="urban-portfolio.pdf">Open the PDF directly</a></p></noscript>
+<script src="vendor/pdf.min.js"></script>
+<script>
+(function(){
+  var URL_PDF='urban-portfolio.pdf';
+  var msg=document.getElementById('msg'), host=document.getElementById('pages');
+  var zoom=1, STEPS=[1,1.5,2,3], zi=0, doc=null, sizes=[], els=[], io=null, token=0;
+  function fail(){ msg.innerHTML='The viewer could not load. <a href="'+URL_PDF+'" target="_blank" rel="noopener">Open the PDF directly</a>.'; }
+  if(!window.pdfjsLib){ fail(); return; }
+  pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdf.worker.min.js';
+
+  function width(){ return Math.max(280,(document.getElementById('scroller').clientWidth-28))*zoom; }
+  function layout(){
+    var w=width(); host.style.width=(w+28)+'px';
+    els.forEach(function(el,i){ el.style.width=w+'px'; el.style.height=(w*sizes[i].h/sizes[i].w)+'px'; el.removeAttribute('data-done'); var c=el.querySelector('canvas'); if(c){ el.removeChild(c); } });
+    token++; observe();
+  }
+  function render(el,i){
+    if(el.getAttribute('data-done')) return; el.setAttribute('data-done','1'); var t=token;
+    doc.getPage(i+1).then(function(p){
+      var cssW=el.clientWidth, dpr=Math.min(window.devicePixelRatio||1,2);
+      var vp=p.getViewport({scale:1}); var s=(cssW*dpr)/vp.width; var v=p.getViewport({scale:s});
+      var c=document.createElement('canvas'); c.width=Math.floor(v.width); c.height=Math.floor(v.height);
+      c.setAttribute('role','img'); c.setAttribute('aria-label','Page '+(i+1)+' of '+doc.numPages);
+      return p.render({canvasContext:c.getContext('2d'),viewport:v}).promise.then(function(){ if(t===token){ el.insertBefore(c,el.firstChild); } });
+    }).catch(function(){});
+  }
+  function observe(){
+    if(io) io.disconnect();
+    io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ render(e.target,+e.target.getAttribute('data-i')); } }); },{rootMargin:'900px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  }
+  pdfjsLib.getDocument(URL_PDF).promise.then(function(d){
+    doc=d; var jobs=[]; for(var i=1;i<=d.numPages;i++){ jobs.push(d.getPage(i).then(function(p){ var v=p.getViewport({scale:1}); return {w:v.width,h:v.height}; })); }
+    return Promise.all(jobs);
+  }).then(function(s){
+    sizes=s; msg.style.display='none';
+    s.forEach(function(_,i){ var el=document.createElement('div'); el.className='pg'; el.setAttribute('data-i',i);
+      var n=document.createElement('span'); n.className='n'; n.textContent=(i+1)+' / '+s.length; el.appendChild(n); host.appendChild(el); els.push(el); });
+    layout();
+    var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(layout,200); });
+  }).catch(fail);
+  function step(d){ zi=Math.max(0,Math.min(STEPS.length-1,zi+d)); zoom=STEPS[zi]; if(doc) layout(); }
+  document.getElementById('in').addEventListener('click',function(){ step(1); });
+  document.getElementById('out').addEventListener('click',function(){ step(-1); });
+})();
+</script>
+</body>
+</html>

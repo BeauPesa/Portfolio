@@ -12,7 +12,7 @@
 (function(){ try {
   var m = /^#to-(liteload|walgreens|ebay|cisco|urban)$/.exec(location.hash);
   if (!m || window.innerWidth > 720) return;
-  var c = { liteload:'rgb(194,194,194)', walgreens:'rgb(175,191,253)', ebay:'rgb(177,204,114)', cisco:'rgb(128,204,236)', urban:'rgb(44,42,47)' }[m[1]];
+  var c = { liteload:'rgb(194,194,194)', walgreens:'rgb(175,191,253)', ebay:'rgb(177,204,114)', cisco:'rgb(128,204,236)', urban:'rgb(20,22,26)' }[m[1]];
   var d = document.documentElement; d.classList.add('ret-wait', 'ret-bg'); d.style.backgroundColor = c; d.style.setProperty('--ret-bg', c);   // (the page's colour layer starts on the section's colour, not the intro's black)
   window.__retReveal = function(){ if (!d.classList.contains('ret-wait')) return;
     var t = document.getElementById('to-' + m[1]); if (t){ var pb = d.style.scrollBehavior; d.style.scrollBehavior = 'auto'; t.scrollIntoView({ block:'start' }); d.style.scrollBehavior = pb; }
@@ -70,10 +70,10 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     --cisco-accent: #06485C; /* logo blue */
     --cisco-thread: #E31332; /* logo red */
 
-    --urban-tint:   #2C2A2F; /* charcoal with a hint of plum: the ground of a drawing board */
-    --urban-accent: #C52E72; /* raspberry: built-up areas are shaded pink on a topographic map. Readable on the paper card (4.6:1) */
+    --urban-tint:   #14161A; /* the portfolio cover's black, a hair off the bookends' ink: a section that is "me" */
+    --urban-accent: #3B7A00; /* the cover's green contour, deepened to read on the paper card (4.7:1). The signature green itself, #ADD944, is the badge */
     --nav-fill: #22242B; /* nav button fill before the script runs, on dark: ink lightened 8% */
-    --urban-thread: #3680D0; /* blue: the other half of the map legend, and it is a watershed thesis */
+    --urban-thread: #1E8CA6; /* the cover's cyan contour, deepened */
 
     /* Equal-height cards: these two are hidden copies of the LONGEST case blurbs. Each card's
        text block is as tall as the tallest of {its own text, these two} at the current width,
@@ -1020,14 +1020,14 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
 
 <section id="urban" class="case">
     <div class="case-card ll-card" id="to-urban">
-    <a class="case-index badge-link" href="urban.html" style="--badge-color:#C52E72; --badge-color-30:rgba(197,46,114,0.3); --badge-text:#fff;" aria-label="View the urban case study"><span class="badge-inner"><span class="no">No.<svg class="no-underline" viewBox="0 0 18 4" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="2" x2="4" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="7" y1="2" x2="10" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="14" y1="2" x2="17" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></span><span class="num">5</span></span></a>
+    <a class="case-index badge-link" href="urban.html" style="--badge-color:#ADD944; --badge-color-30:rgba(173,217,68,0.3); --badge-text:#101114;" aria-label="View the urban case study"><span class="badge-inner"><span class="no">No.<svg class="no-underline" viewBox="0 0 18 4" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="2" x2="4" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="7" y1="2" x2="10" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="14" y1="2" x2="17" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></span><span class="num">5</span></span></a>
     <div class="thread"><svg viewBox="0 0 90 6" width="90" height="6" aria-hidden="true"><line x1="3" y1="3" x2="87" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="12,4,4,4,4,4,4,4,4,4,12,4,12,4,4"/></svg></div>
     <h2>Urban Design</h2>
-    <p class="role">São Paulo watershed thesis</p>
+    <p class="role">Landscape and urban design</p>
     <div class="thread"><svg viewBox="0 0 90 6" width="90" height="6" aria-hidden="true"><line x1="3" y1="3" x2="87" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="12,4,4,4,4,4,4,4,4,4,12,4,12,4,4"/></svg></div>
-    <div class="case-text"><p>Before software, the same instinct: a thesis proposing constructed wetlands to filter urban runoff before it reached a contaminated creek in eastern São Paulo — systems thinking applied to water instead of software.</p></div>
+    <div class="case-text"><p>Before software, the same instinct. Five studio projects, from a cemetery in Austin to a polluted bay on the Gulf Coast: systems thinking applied to land and water, sketched by hand first.</p></div>
     <a class="cta" href="urban.html">See the work →</a>
-    <figure class="ll-tablet" data-body="0.0537 0.015 0.9463 0.8831" data-ar="0.7786"><img src="images/urban/frame.webp" width="1400" height="1090" alt="A framed watercolor study of a river corridor (placeholder)" decoding="sync"></figure>
+    <figure class="ll-tablet" data-body="0.0537 0.015 0.9463 0.8831" data-ar="0.7786"><img src="images/urban/frame.webp" width="1400" height="1090" alt="Cover of the urban design and landscape architecture portfolio: contour lines in yellow, green and blue on black" decoding="sync"></figure>
   </div>
 </section>
 <script>window.__retReveal && window.__retReveal();</script>
@@ -1054,7 +1054,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     walgreens: 'rgb(175,191,253)',
     ebay:      'rgb(177,204,114)',
     cisco:     'rgb(128,204,236)',
-    urban:     'rgb(44,42,47)',
+    urban:     'rgb(20,22,26)',
     outro:     'rgb(16,17,20)'
   };
 
