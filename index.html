@@ -244,6 +244,85 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     color: var(--ink);
   }
 
+  /* ---------- Hero (the intro): portrait, headline, the three steps ----------
+     The portrait is a canvas the script below draws: coarse pixel blocks everywhere, finer around the face, sharp at
+     the eyes. It sits behind the grid lines (z-index -1), so the pinstripes run over it. */
+  #intro{ --hs:clamp(1.4rem, 3.6vh, 2.4rem); overflow-x:clip; padding-top:4.5rem; padding-bottom:4rem; }   /* --hs: the space above and below the Morse line, always equal */
+  #intro > .hero-portrait{
+    position:absolute; z-index:-1; top:0; right:0;
+    top:calc(-2vh - 12px); right:4vw; width:min(52vw, 430px); height:min(80vw, 660px);   /* tablet: the same picture as desktop, smaller, coarser, lower and further in */
+    pointer-events:none; mix-blend-mode:lighten;   /* the picture's black melts into the page's ink: no darker box around it */
+    -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 30%); mask-image:linear-gradient(to right, transparent 0%, #000 30%);
+    opacity:0; transition:opacity 1.4s ease;
+  }
+  @media (min-width: 1000px){
+    #intro > .hero-portrait{
+      right:5.5vw; width:min(33vw, 520px); height:min(100%, calc(min(33vw, 520px) * 1.69));   /* the picture's own shape, and clear of the nav on the right */
+    }
+  }
+  #intro .hero-portrait-in{ -webkit-mask-image:linear-gradient(to bottom, #000 58%, transparent 100%); mask-image:linear-gradient(to bottom, #000 58%, transparent 100%); }
+  #intro > .hero-portrait.is-ready{ opacity:0.5; }
+  @media (min-width:1200px){ #intro > .hero-portrait.is-ready{ opacity:0.7; } }
+  @media (prefers-reduced-motion: reduce){ #intro > .hero-portrait{ transition:none; } }
+  #intro .hero-portrait-in{ width:100%; height:100%; }
+  #intro .hero-portrait canvas{ display:block; width:100%; height:100%; }
+  #intro h1{ font-size:clamp(3.4rem, 7.2vw, 6.6rem); line-height:1.02; margin:0 0 calc(1rem + 8px); }
+  #intro .hero-sub{ font-size:clamp(1.15rem, 1.7vw, 1.5rem); line-height:1.3; max-width:none; margin:0; color:var(--accent-personal); }
+  #intro .hero-bio{ max-width:var(--thread-w); margin:1.1rem 0 0; font-size:clamp(0.95rem, 1.15vw, 1.08rem); line-height:1.5; color:#B9B9B3; }   /* two pinstripe gaps wide, like the Morse line */
+  #intro .hero-steps{ margin-top:calc(var(--hs) - 0.45rem); padding-top:0; }   /* the bio's line-height adds air above the Morse line; this evens it out to the eye */
+  #intro .thread{ color:var(--accent-personal); margin:0 0 calc(var(--hs) + 0.45rem); }
+  #intro .hero-label{ font-size:0.95rem; font-weight:600; color:var(--accent-personal); margin:0 0 1.25rem; max-width:none; line-height:1.2; }
+  #intro .hero-steps ol{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, calc(1.5 * var(--grid-gap))); }   /* tablet: 1.5 gaps each, so a pinstripe, a midpoint, a pinstripe */
+  #intro .hero-steps li, #intro .hero-steps li:first-child{ padding:0 1.1rem 0 0; border-left:0; }   /* no rules between the steps: the grid is the rule */
+  #intro .step-num{ display:block; font-family:'Big Shoulders Display', sans-serif; font-weight:800; font-size:2.2rem; line-height:1; color:var(--accent-personal); }
+  #intro .step-h{ font-size:clamp(1.35rem, 2.1vw, 1.8rem); line-height:1; text-transform:uppercase; margin:0.4rem 0 0.55rem; }
+  #intro .step-p{ margin:0; max-width:26ch; font-size:0.95rem; line-height:1.45; color:#B9B9B3; }
+
+  @media (min-width: 721px) and (max-width: 999px){
+    #intro .hero-bio{ max-width:calc(3 * var(--grid-gap)); }
+    #intro .hero-steps{ width:calc(4 * var(--grid-gap)); }   /* more vertical, less horizontal: one step per row, ending on a pinstripe */
+    #intro .hero-steps ol{ grid-template-columns:1fr; gap:1.2rem; }
+    #intro .hero-steps li, #intro .hero-steps li:first-child{ display:grid; grid-template-columns:3.2rem 1fr; padding:0; }
+    #intro .step-num{ grid-row:1 / span 2; }
+    #intro .step-h{ margin:0.1rem 0 0.3rem; }
+    #intro .step-p{ max-width:none; }
+  }
+  @media (min-width: 1000px) and (max-height: 800px){
+    /* short landscape screens (iPad at 1024x768): tighten so the button still sits inside the screen */
+    #intro{ padding-top:3rem; padding-bottom:2.5rem; --hs:1.1rem; }
+    #intro h1{ font-size:clamp(3.2rem, 6.4vw, 5.2rem); }
+    #intro .hero-bio{ line-height:1.42; }
+  }
+  @media (min-width: 1000px) and (max-height: 740px){
+    #intro{ padding-top:2.2rem; padding-bottom:1.6rem; --hs:0.9rem; }
+    #intro h1{ font-size:clamp(3rem, 5.8vw, 4.6rem); }
+    #intro .cta{ margin-top:1.4rem; }
+  }
+  @media (min-width: 721px) and (max-width: 999px) and (orientation: portrait){
+    /* spread over the tall screen: the top of "I'm Beau." sits on the bottom of the chat button, the bottom of the button on the top of LinkedIn.
+       The bio ends on pinstripe 4 like the Morse line; the line sits exactly between bio and steps; the leftover height goes between the steps. */
+    #intro{ --tg:clamp(1.6rem, 3.4vh, 2.6rem); align-items:stretch; padding-top:256px; padding-bottom:165px; }
+    #intro > div:not(.hero-portrait){ display:flex; flex-direction:column; }
+    #intro .hero-bio{ max-width:var(--thread-w); margin-bottom:0; }
+    #intro .hero-steps{ margin:0; padding:0; flex:1 1 auto; display:flex; flex-direction:column; }
+    #intro .hero-steps .thread{ margin:var(--tg) 0; }
+    #intro .hero-steps ol{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-between; gap:1.6rem; }
+    #intro .cta{ margin-top:var(--tg); align-self:flex-start; }
+  }
+  @media (min-width: 721px) and (max-width: 999px) and (orientation: portrait) and (max-height: 1160px){
+    /* shorter tablets have no room to spread: keep the h1 alignment and the compact stack from before */
+    #intro{ padding-bottom:2rem; }
+    #intro > div:not(.hero-portrait){ display:block; }
+    #intro .hero-bio{ max-width:calc(3 * var(--grid-gap)); }
+    #intro .hero-steps{ display:block; margin-top:calc(var(--hs) - 0.45rem); }
+    #intro .hero-steps .thread{ margin:0 0 calc(var(--hs) + 0.45rem); }
+    #intro .hero-steps ol{ display:grid; gap:1.2rem; }
+    #intro .cta{ margin-top:2.2rem; }
+  }
+  @media (min-width: 1000px){
+    #intro .hero-steps ol{ grid-template-columns:repeat(3, var(--grid-gap)); }   /* each step starts on a pinstripe: 2, 3, 4 */
+  }
+
   /* ---------- Case study sections ---------- */
   .case{
     justify-content:flex-start;
@@ -346,13 +425,13 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   }
   .case-text::before{ content: var(--ruler-a); }
   .case-text::after{ content: var(--ruler-b); }
-  .case .thread{
+  .case .thread, #intro .thread{
     width: var(--thread-w);
     height:6px;
     margin:1.5rem 0 1.75rem;
     display:block;
   }
-  .case .thread svg{
+  .case .thread svg, #intro .thread svg{
     display:block;
     width:100%;
     height:100%;
@@ -866,9 +945,44 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     .case > .case-card{ scroll-snap-align: center; scroll-margin-top: 0; }   /* dead centre, the same spot the nav glides to */
     .bookend{ scroll-snap-align: center; }
   }
+
+  /* Hero on phones: the portrait runs edge to edge across the top and fades into the headline; the steps stack. */
+  @media (max-width: 720px){
+    #intro{
+      align-items:flex-start;
+      padding-top:calc(19vh);  padding-top:calc(19svh);
+      --hs:1.15rem;
+      padding-bottom:6rem;
+      padding-left:calc(var(--grid-inset) + 0.8 * var(--mobile-grid-gap));   /* clear of the social icons */
+      padding-right:calc(var(--grid-inset) + 0.1 * var(--mobile-grid-gap));
+    }
+    #intro > .hero-portrait{
+      top:0; left:0; right:0; width:auto; height:52vh; height:52svh;
+      -webkit-mask-image:none; mask-image:none;
+    }
+    #intro > .hero-portrait.is-ready{ opacity:1; }
+    #intro h1{ font-size:clamp(2.3rem, 10.5vw, 3.4rem); font-weight:600; line-height:1.14; margin-bottom:1rem; }   /* lighter and smaller: it was crowding the top nav */
+    #intro .hero-sub{ font-size:1.05rem; text-wrap:balance; margin-top:0.2rem; }
+    #intro .hero-bio{ max-width:none; font-size:0.84rem; line-height:1.4; margin-top:0.75rem; }
+    #intro .hero-label{ display:none; }   /* the Morse line already says 'here begins the list' */
+    #intro .hero-steps ol{ grid-template-columns:1fr; gap:0.7rem; }
+    #intro .hero-label{ margin-bottom:0.9rem; }
+    #intro .cta{ margin-top:1.5rem; }
+    #intro .hero-steps li, #intro .hero-steps li:first-child{
+      display:grid; grid-template-columns:2.6rem 1fr; padding:0; border-left:0;
+    }
+    #intro .step-num{ grid-row:1 / span 2; font-size:1.9rem; }
+    #intro .step-h{ margin:0.1rem 0 0.35rem; font-size:1.45rem; }
+    #intro .step-p{ display:none; }   /* the curt version stays curt: it has to fit above the nav */
+    #intro .hero-steps li, #intro .hero-steps li:first-child{ grid-template-columns:2.6rem 1fr; align-items:baseline; }
+    #intro .step-num{ grid-row:auto; font-size:1.6rem; }
+    #intro .step-h{ margin:0; font-weight:600; }
+    #intro .step-num{ font-weight:600; }
+  }
 </style>
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var f=JSON.parse(sessionStorage.getItem('cardFlight')||'null');if(f&&f.id&&Date.now()-f.t<5000&&location.pathname.split('/').pop()===f.id+'.html')d.classList.add('flight');}catch(e){}setTimeout(function(){if(!(window.__siteReady>=2))d.classList.remove('js','flight');},2500);})();</script>
 <link rel="stylesheet" href="liteload-card.css?v=1.7.4">
+<link rel="stylesheet" href="phone-frame.css?v=gap1">
 <link rel="preload" as="image" href="images/liteload/tablet-flat.webp" fetchpriority="high">
 <script>/* LiteLoad card: apply the layout remembered from this page's last visit (site.js, section 14) before the first paint */
 (function(){ try { var v = (document.querySelector('meta[name="site-version"]') || {}).content || ''; var c = JSON.parse(sessionStorage.getItem('llLayout:' + v + ':' + location.pathname) || 'null');
@@ -956,11 +1070,21 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
 </nav>
 
 <section id="intro" class="bookend" data-color="var(--ink)">
-    <div>
-    <p class="eyebrow">Hi, it's me</p>
-    <h1>I'm Beau.</h1>
-    <p>A design engineer who's spent a decade solving friction wherever it shows up — retail checkout lines, enterprise dashboards, warehouse floors, even a polluted creek in São Paulo. Same problem, different medium.</p>
-    <a class="cta" href="#liteload">See the work ↓</a>
+  <div class="hero-portrait"><div class="hero-portrait-in"><canvas id="hero-cv" role="img" aria-label="Portrait of Beau, pixelated at the edges, with the eyes in sharp focus"></canvas></div></div>
+  <div>
+    <h1>I&rsquo;m Beau.<br>I solve problems.</h1>
+    <p class="hero-sub">Design is the tool I use to do that.</p>
+    <p class="hero-bio">I&rsquo;ve spent a decade solving friction wherever it shows up &mdash; retail checkout lines, enterprise dashboards, warehouse floors, even a polluted creek in S&atilde;o Paulo. Different problem, same process.</p>
+    <div class="hero-steps">
+      <div class="thread"><svg viewBox="0 0 90 6" width="90" height="6" aria-hidden="true"><line x1="3" y1="3" x2="87" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="12,4,4,4,4,4,4,4,4,4,12,4,12,4,4"/></svg></div>
+      <p class="hero-label">The curt version</p>
+      <ol>
+        <li><span class="step-num">01.</span><h2 class="step-h">Show up to work.</h2><p class="step-p">Work the shift. Sit in the closet. Get close enough to feel the problem.</p></li>
+        <li><span class="step-num">02.</span><h2 class="step-h">Listen. Learn.</h2><p class="step-p">Ask, watch, ask again, until I know what they need and why.</p></li>
+        <li><span class="step-num">03.</span><h2 class="step-h">Draw up a plan.</h2><p class="step-p">Sketch it in front of them. Change it until it works.</p></li>
+      </ol>
+    </div>
+    <a class="cta" href="#liteload">See the work &darr;</a>
   </div>
 </section>
 
@@ -1395,6 +1519,141 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
 })();
 </script>
 
+<script>
+/* Hero portrait: the picture dissolves as the screen shrinks.
+   Desktop: the whole face, blocks everywhere, finer around the face, sharp at the eyes.
+   Tablet: the same face, smaller, its outer cells falling away.
+   Phone: no face at all, only its bright cells as green pixels on the pinstripes, thicker on the right. */
+(function(){
+  var cv = document.getElementById('hero-cv'); if (!cv) return;
+  var box = cv.parentNode.parentNode, ctx = cv.getContext('2d');
+  var img = new Image(); img.src = 'images/hero/portrait.jpg';
+  var FX = 0.58, FY = 0.38, GRAY = '190,190,184';   /* where the eyes sit in the picture; the leftover pixels stay grey so the copy leads */
+  function level(){ var w = window.innerWidth; return w >= 900 ? [64, 128] : [40, 80]; }
+  function mk(w, h){ var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  function blocks(src, cells, W, H){ var t = mk(cells, Math.max(1, Math.round(cells * H / W))); t.getContext('2d').drawImage(src, 0, 0, t.width, t.height); return t; }
+  function fade(layer, W, H, cx, cy, r, inner, squash, crisp){
+    var m = mk(W, H), g = m.getContext('2d'); if (crisp) g.imageSmoothingEnabled = false; g.drawImage(layer, 0, 0, W, H);
+    var gr = g.createRadialGradient(0, 0, r * (inner || 0.45), 0, 0, r);
+    gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.globalCompositeOperation = 'destination-in'; g.fillStyle = gr;
+    g.translate(cx, cy); g.scale(1, squash || 1); g.fillRect(-W * 2, -H * 2 / (squash || 1), W * 4, H * 4 / (squash || 1)); return m;
+  }
+  function hash(i, j){ var x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); }   /* same dice every draw, so resizing never shimmers */
+  function smooth(a, b, x){ var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+
+  function drawFull(W, H, dpr, abstract){
+    var s = Math.max(W / img.naturalWidth, H / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+    var ox = Math.min(0, Math.max(W - dw, W * 0.5 - FX * dw)), oy = abstract ? 0 : Math.min(0, Math.max(H - dh, H * 0.4 - FY * dh));   /* tablet: pin the photo to the top so the pixel grid lands on the face the same way at every size */
+    var base = mk(W, H); base.getContext('2d').drawImage(img, ox, oy, dw, dh);
+    var cx = ox + FX * dw, cy = oy + FY * dh, L = abstract ? [15, 30] : level();
+    if (abstract){
+      /* tablet: a soft, diffused face (it melts away all around the head), loose cells in a spread of greys drifting off its edge, and both eyes sharp.
+         The cells are small near the face and get bigger, and sparser, the further out they sit; nothing blocky lands on the nose or mouth */
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      var soft = blocks(blocks(base, 30, W, H), 12, W, H);
+      ctx.drawImage(fade(soft, W, H, cx, cy, W * 0.8, 0.55, 1.15), 0, 0);
+      ctx.globalAlpha = 0.4; ctx.drawImage(fade(blocks(base, 16, W, H), W, H, cx, cy, W * 0.7, 0.5, 1.15, true), 0, 0); ctx.globalAlpha = 1;   /* the faint block grid that keeps it pixel, not blur */
+      var lv = [{n:11, d0:1.0, d1:9}, {n:19, d0:0.78, d1:1.0}, {n:30, d0:0.56, d1:0.78}];   /* drawn big to small */
+      for (var q = 0; q < lv.length; q++){
+        var n = lv[q].n, cs = W / n, trows = Math.round(n * H / W), rows = Math.ceil(H / cs), td = blocks(base, n, W, H).getContext('2d').getImageData(0, 0, n, trows).data;
+        for (var j = 0; j < rows; j++) for (var i = 0; i < n; i++){
+          var xc = (i + 0.5) * cs, yc = (j + 0.5) * cs, dyy = (yc - cy) / (W * (yc > cy ? 0.42 : 0.46)), d = Math.sqrt(Math.pow((xc - cx) / (W * 0.55), 2) + dyy * dyy);
+          if (d < lv[q].d0 || d >= lv[q].d1) continue;
+          var lum = td[(Math.min(j, trows - 1) * n + i) * 4] / 255, r = hash(i + 17 * q, j + 29), edge = (i === n - 1 && q < 2);
+          if (r > (yc < cy ? 0.42 : 0.6) * (1 - smooth(0.5, 1.35, d)) * (q === 0 ? 1 - 0.85 * smooth(cy + W * 0.05, cy + W * 0.3, yc) : 1 - smooth(cy - W * 0.02, cy + W * 0.1, yc))) continue;   /* inner cells stop at the nose */                      /* sparser with distance */
+          if (lum < 0.03 || (edge && lum < 0.12)) continue;           /* the dark background stays empty, and no lone cell strays onto the last pinstripe */
+          var g1 = edge && lum < 0.03 ? 70 + 130 * hash(i + 9, j + 13) : Math.min(235, 34 + Math.pow(lum, 0.85) * 270 * (0.85 + 0.3 * hash(i + 9, j + 13)));
+          var al = (0.7 - 0.25 * smooth(0.5, 1.3, d)) * smooth(0, H * 0.04, yc);
+          ctx.fillStyle = 'rgba(' + Math.round(g1) + ',' + Math.round(g1) + ',' + Math.round(g1 - 5) + ',' + al.toFixed(2) + ')';
+          ctx.fillRect(Math.round(i * cs), Math.round(j * cs), Math.ceil(cs), Math.ceil(cs));
+        }
+      }
+      /* radiating out from the eyes: the photo re-pixelated in rings, coarse at the outside, finer and finer toward the sharp eyes */
+      var rings = [[24, 0.56], [40, 0.45], [66, 0.35], [110, 0.27]];
+      var rc = mk(W, H), rg2 = rc.getContext('2d');
+      for (var rr = 0; rr < rings.length; rr++) rg2.drawImage(fade(blocks(base, rings[rr][0], W, H), W, H, cx, cy, W * rings[rr][1], 0.62, 0.55, true), 0, 0);
+      var vg = rg2.createLinearGradient(0, cy + W * 0.02, 0, cy + W * 0.17); vg.addColorStop(0, 'rgba(0,0,0,1)'); vg.addColorStop(1, 'rgba(0,0,0,0)');
+      rg2.globalCompositeOperation = 'destination-in'; rg2.fillStyle = vg; rg2.fillRect(0, 0, W, H);   /* the rings melt out below the nose, so no stray bright cell sits beside it */
+      ctx.drawImage(rc, 0, 0, W, H);
+      ctx.drawImage(fade(base, W, H, cx, cy, W * 0.3, 0.55, 0.5), 0, 0);   /* both eyes stay sharp */
+      ctx.clearRect(0, W * 1.255, W, H);   /* the two stray cells that hung below the chin; the face itself ends above this line */
+      /* the box is masked, so it can't 'lighten' against the page: do it here, near-black becomes see-through */
+      var id = ctx.getImageData(0, 0, cv.width, cv.height), d = id.data;
+      var by0 = Math.floor(cy + W * 0.1), by1 = Math.ceil(cy + W * 0.44);   /* nose to chin: lift the darkest cells so no hard bar reads as a moustache */
+      for (var by = Math.max(0, by0); by < Math.min(cv.height, by1); by++){
+        var bw = smooth(cy + W * 0.1, cy + W * 0.2, by) * (1 - smooth(cy + W * 0.34, cy + W * 0.44, by));
+        for (var bx = 0; bx < cv.width; bx++){
+          var bk = (by * cv.width + bx) * 4; if (d[bk + 3] < 8) continue;
+          var gv = d[bk], fl = 60; if (gv < fl){ var t2 = bw * 0.9; d[bk] = gv + (fl - gv) * t2; d[bk + 1] = d[bk + 1] + (fl - d[bk + 1]) * t2; d[bk + 2] = d[bk + 2] + (fl - d[bk + 2]) * t2; }
+        }
+      }
+      for (var k = 0; k < d.length; k += 4){ d[k] = Math.max(d[k], 16); d[k + 1] = Math.max(d[k + 1], 17); d[k + 2] = Math.max(d[k + 2], 20); }   /* never darker than the page */
+      ctx.putImageData(id, 0, 0);
+      return;
+    }
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(blocks(base, L[0], W, H), 0, 0, W, H);
+    var fine = mk(W, H), fg = fine.getContext('2d'); fg.imageSmoothingEnabled = false; fg.drawImage(blocks(base, L[1], W, H), 0, 0, W, H);
+    ctx.drawImage(fade(fine, W, H, cx, cy, W * 0.62), 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.drawImage(fade(base, W, H, cx, cy, W * (abstract ? 0.2 : 0.26)), 0, 0);   /* the eyes stay sharp and fade into the blocks */
+  }
+
+  /* Step two: the face is still there, but its outer cells fall away; a few linger as grey. */
+  function crumbleEdges(W, H, dpr, ex, ey, dw){
+    var cs = Math.max(6, Math.round(dw / 26)), cols = Math.ceil(W / cs), rows = Math.ceil(H / cs), lime = [];
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++){
+      var x = i * cs, y = j * cs, d = Math.hypot((x + cs / 2 - ex) / (dw * 0.42), (y + cs / 2 - ey) / (dw * 0.62));
+      var keep = 1 - smooth(0.55, 1.15, d), r1 = hash(i, j), r2 = hash(j + 17, i + 5);
+      if (r1 <= keep) continue;
+      ctx.clearRect(x, y, cs, cs);
+      if (keep > 0.03 && r2 < 0.2) lime.push([x, y, r2]);
+    }
+    var m = Math.round(cs * 0.5);
+    for (var q = 0; q < lime.length; q++){ ctx.fillStyle = 'rgba(' + GRAY + ',' + (0.22 + 0.3 * lime[q][2] / 0.2).toFixed(2) + ')'; ctx.fillRect(lime[q][0] + Math.round((cs - m) / 2), lime[q][1] + Math.round((cs - m) / 2), m, m); }
+  }
+
+  /* Step three: nothing of the face is left but its bright cells, in grey, on the pinstripes and weighted to the right where the portrait sits. */
+  function drawPhone(W, H, dpr){
+    var vw = window.innerWidth, inset = vw * 0.04, mg = (vw - 2 * inset) / 4, cs = mg / 8, Wc = W / dpr, Hc = H / dpr;
+    var h1 = document.querySelector('#intro h1'), sec = box.parentNode, y0 = 0, el = h1, fs = parseFloat(getComputedStyle(h1).fontSize);
+    while (el && el !== sec){ y0 += el.offsetTop; el = el.offsetParent; }
+    var start = 54;                                                                    /* just under the top nav: the clear band above the copy */
+    var dw = vw * 0.86, s = dw / img.naturalWidth, dh = img.naturalHeight * s, ox = vw - dw * 0.97, oy = start - 0.2 * dh;
+    var cols = Math.ceil(Wc / cs) + 1, rows = Math.ceil(Hc / cs) + 1, gx = inset % cs - cs;
+    var t = mk(cols, rows), tg = t.getContext('2d'); tg.imageSmoothingQuality = 'high';
+    tg.fillStyle = '#000'; tg.fillRect(0, 0, cols, rows);
+    tg.drawImage(img, (ox - gx) / cs, oy / cs, dw / cs, dh / cs);
+    var px; try { px = tg.getImageData(0, 0, cols, rows).data; } catch (e) { return; }
+    ctx.save(); ctx.scale(dpr, dpr);
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++){
+      var x = gx + i * cs, y = j * cs, lum = px[(j * cols + i) * 4] / 255;
+      var side = smooth(0.47, 0.95, (x + cs / 2) / vw), top = smooth(start - 8, start + 14, y), end = 1 - smooth(y0 + 20, y0 + 150, y);
+      var p = Math.pow(Math.max(0, lum - 0.18) / 0.82, 1.2) * 1.0 * side * top * end;
+      if (hash(i, j) >= p) continue;
+      var kr = hash(i + 41, j + 7), k = kr < 0.68 ? 1 : (kr < 0.93 ? 1.5 : 2);   /* a spread of cell sizes, like the tablet portrait */
+      var m = Math.round(cs * k * (0.5 + 0.35 * hash(j + 3, i + 9))), a = (0.12 + 0.26 * hash(i + 11, j + 2)) * (0.5 + 0.5 * lum) * (k > 1 ? 0.85 : 1);
+      ctx.fillStyle = 'rgba(' + GRAY + ',' + a.toFixed(2) + ')';
+      ctx.fillRect(Math.round(x + (cs - m) / 2), Math.round(y + (cs - m) / 2), m, m);
+    }
+    ctx.restore();
+  }
+
+  function draw(){
+    if (!img.complete || !img.naturalWidth) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(box.clientWidth * dpr), H = Math.round(box.clientHeight * dpr);
+    if (!W || !H) return;
+    cv.width = W; cv.height = H;
+    var w = window.innerWidth;
+    if (w >= 1200) drawFull(W, H, dpr, false); else if (w > 720) drawFull(W, H, dpr, true); else drawPhone(W, H, dpr);
+    box.classList.add('is-ready');
+  }
+  var raf; function queue(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+  img.onload = draw; window.addEventListener('resize', queue);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+  if (window.ResizeObserver) new ResizeObserver(queue).observe(box);
+})();
+</script>
 <script src="site.js?v=1.7.4"></script>
 </body>
 </html>

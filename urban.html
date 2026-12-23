@@ -19,6 +19,11 @@
   :root{ --nav-fill: #22242B; }
   #icon-nav a.active{ background: #fff; color: var(--ink); }
   body.has-case-nav .card-progress{ background: rgba(255,255,255,0.22); }
+  /* desktop: the cover is a real link to the portfolio viewer (the shared card CSS makes the tablet's hit area a decoy that has no link) */
+  @media (min-width:1100px) and (hover:hover){
+    .ll-card .ll-tablet::after{ pointer-events:none !important; }
+    .ll-card .ll-tablet > a{ pointer-events:auto !important; cursor:pointer; }
+  }
 </style>
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var f=JSON.parse(sessionStorage.getItem('cardFlight')||'null');if(f&&f.id&&Date.now()-f.t<5000&&location.pathname.split('/').pop()===f.id+'.html')d.classList.add('flight');var s=JSON.parse(sessionStorage.getItem('caseSwipe')||'null');if(s&&s.dir&&Date.now()-s.t<5000&&innerWidth<=720)d.classList.add('swipe-'+s.dir);}catch(e){}setTimeout(function(){if(!(window.__siteReady>=2))d.classList.remove('js','flight','swipe-next','swipe-prev');},2500);})();</script>
 <link rel="stylesheet" href="liteload-card.css?v=1.7.4">

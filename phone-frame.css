@@ -1,0 +1,22 @@
+/* Phones: keep the whole frame (dots, card, nav circles) the size of the SMALL screen, the one with the browser's
+   toolbars showing, which is what every card is already sized to (--card-h uses 100svh).
+   Without this, the card keeps that size while the nav circles ride the bottom edge of the screen. When the toolbars
+   slide away on a scroll down, the screen gets taller and a gap of roughly the toolbars' height opens between the card
+   and the nav. Here the nav and the fade behind it hang from the top of the screen instead, at the small screen's
+   height, so the card-to-nav gap is the same with the toolbars in or out and the extra room falls below the nav. */
+@media (max-width: 720px){
+  @supports (height: 100svh){
+    html #icon-nav{
+      top: calc(100svh - 0.5rem - env(safe-area-inset-bottom, 0px));   /* the same 0.5rem above the home bar as before */
+      bottom: auto;
+      transform: translate(-50%, -100%);                               /* hang up from that line (it was translateX(-50%)) */
+    }
+    html #bottom-fade,
+    html #bottom-fade-lines{
+      top: calc(100svh - 0.9rem - 26px - env(safe-area-inset-bottom, 0px));   /* where its top edge was, on the small screen */
+      bottom: 0;                                                              /* and it runs on to the very bottom */
+      height: auto;
+    }
+    html #social-nav{ top: 50svh; }   /* stays centred on the small screen, so it doesn't drift as the toolbars move */
+  }
+}
