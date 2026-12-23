@@ -1085,7 +1085,6 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     <p class="hero-bio">I&rsquo;ve spent a decade solving friction wherever it shows up &mdash; retail checkout lines, enterprise dashboards, warehouse floors, even a polluted creek in S&atilde;o Paulo. Different problem, same process.</p>
     <div class="hero-steps">
       <div class="thread"><svg viewBox="0 0 90 6" width="90" height="6" aria-hidden="true"><line x1="3" y1="3" x2="87" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="12,4,4,4,4,4,4,4,4,4,12,4,12,4,4"/></svg></div>
-      <p class="hero-label">The curt version</p>
       <ol>
         <li><span class="step-num">01<span class="stop">.</span></span><h2 class="step-h">Show up</h2><p class="step-p">Work the shift. Sit in the closet. Get close enough to feel the problem.</p></li>
         <li><span class="step-num">02<span class="stop">.</span></span><h2 class="step-h">Listen <span class="amp">&amp;</span> Learn</h2><p class="step-p">Ask, watch, ask again, until I know what they need and why.</p></li>
@@ -1680,7 +1679,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   var VARS = { a:{fs:5, gap:[0.7,0.25], keep:1}, bold:{fs:7, gap:[0.7,0.25], keep:0.85}, bolder:{fs:10, gap:[0.7,0.25], keep:0.8}, airy:{fs:5, gap:[0.42,0.2], keep:1}, half:{fs:5, gap:[0.7,0.25], keep:0.5},
     air1:{fs:5, gap:[0.38,0.16], keep:1, al:0.8, br:0.05}, air2:{fs:5, gap:[0.3,0.12], keep:1, al:0.95, br:0.04}, air3:{fs:6, gap:[0.4,0.18], keep:0.85, al:0.62, br:0.04} };
   function drawMosaic(W, H, dpr){
-    var V = VARS[VARI] || VARS.a, Wc = W / dpr, Hc = H / dpr, FS = V.fs, CAP = 190;
+    var V = VARS[VARI] || VARS.a, Wc = W / dpr, Hc = H / dpr, FS = V.fs, CAP = window.innerWidth <= 720 ? 242 : 190;   /* phone: white dots (the copy's own value), kept faint by the box opacity */
     /* the face, a little smaller and pushed to the right, so all of it sits in the clear space beside the copy */
     var s0 = Math.max(Wc / img.naturalWidth, Hc / img.naturalHeight), dw0 = img.naturalWidth * s0, dh0 = img.naturalHeight * s0;
     var ox0 = Math.min(0, Math.max(Wc - dw0, Wc * 0.5 - FX * dw0)), oy0 = Math.min(0, Math.max(Hc - dh0, Hc * 0.4 - FY * dh0)), cy = oy0 + FY * dh0;
@@ -1719,7 +1718,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
         var hh = hash(fi * 3 + 1, fj * 7 + 2);
         if (hh >= keep * V.keep * (n === 1 ? 1.15 : 1)) continue;
         var w = clear(xc, yc); if (w < 0.04) continue;
-        var m = size * (V.gap[0] + V.gap[1] * hash(fj + 9, fi + 4)), g = Math.min(CAP, 50 + lum * 165 * (0.8 + 0.4 * hash(fi + 21, fj + 8)));
+        var m = size * (V.gap[0] + V.gap[1] * hash(fj + 9, fi + 4)), g = Math.min(CAP, (CAP > 200 ? 170 : 50) + lum * (CAP > 200 ? 90 : 165) * (0.8 + 0.4 * hash(fi + 21, fj + 8)));
         var al = (0.35 + 0.4 * hash(fi + 31, fj + 17)) * w * (V.al || 1);
         if (hash(fi + 77, fj + 19) < (V.br === undefined ? 0.1 : V.br)){ g = Math.min(CAP, g + 45); al = Math.min(0.9, al * 1.4 + 0.12) * w; }   /* a few cells catch the light, still well under the copy */
         ctx.fillStyle = 'rgba(' + g.toFixed(0) + ',' + g.toFixed(0) + ',' + (g - 6).toFixed(0) + ',' + al.toFixed(2) + ')';
@@ -1735,7 +1734,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     if (!W || !H) return;
     cv.width = W; cv.height = H;
     var w = window.innerWidth;
-    if (FIELD) { box.style.opacity = w <= 720 ? '0.23' : '1';   /* phone: almost invisible, 10-15% at its brightest, so it can run straight through the copy */
+    if (FIELD) { box.style.opacity = w <= 720 ? '0.2' : '1';   /* phone: almost invisible, 10-15% at its brightest, so it can run straight through the copy */
       drawMosaic(W, H, dpr); } else if (w >= 1200) drawFull(W, H, dpr, false); else if (w > 720) { if (w < 1000 && window.matchMedia('(orientation: portrait)').matches) drawField(W, H, dpr); else drawFull(W, H, dpr, true); } else drawPhone(W, H, dpr);
     box.classList.add('is-ready');
   }
@@ -1745,6 +1744,6 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   if (window.ResizeObserver) new ResizeObserver(queue).observe(box);
 })();
 </script>
-<script src="site.js?v=1.7.4"></script>
+<script src="site.js?v=1.7.5"></script>
 </body>
 </html>

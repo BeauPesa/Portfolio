@@ -56,7 +56,7 @@
   }, 250); });
 
   var BP = [3,1,1,1,1,1,1,1,1,1,3,1,3,1,1];
-  var SW = 3;
+  var SW = 1.5;   /* Morse line weight: half of the original 3 */
 
   function drawThread(el){
     var W = el.getBoundingClientRect().width;
@@ -787,14 +787,14 @@
     var id = 'lock-' + Math.random().toString(36).slice(2, 8);
     v.innerHTML = '<form class="lock-form" novalidate>' +
       '<span class="lock-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>' +
-      '<svg class="lock-rule" viewBox="0 0 117 6" width="117" height="6" aria-hidden="true"><line x1="3" y1="3" x2="114" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="18,6,6,6,6,6,6,6,18,6,6,6,12,60"/></svg>' +   // seven dashes, unevenly
+      '<svg class="lock-rule" viewBox="0 0 117 6" width="117" height="6" aria-hidden="true"><line x1="3" y1="3" x2="114" y2="3" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-dasharray="18,6,6,6,6,6,6,6,18,6,6,6,12,60"/></svg>' +   // seven dashes, unevenly
       '<p class="lock-title">' + name + ' is under NDA</p>' +
       '<p class="lock-note">Enter the password to see the work, or <a href="about.html">get in touch</a> for access.</p>' +
       '<div class="lock-row"><label class="sr-only" for="' + id + '">Password</label>' +
       '<input id="' + id + '" type="password" autocomplete="current-password" placeholder="Password" required>' +
       '<button type="submit">Unlock</button></div>' +
       '<p class="lock-error" role="status" aria-live="polite"></p>' +
-      '<svg class="lock-rule lock-rule-end" viewBox="0 0 117 6" width="117" height="6" aria-hidden="true"><line x1="3" y1="3" x2="114" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="18,6,6,6,6,6,6,6,18,6,6,6,12,60"/></svg>' +   // a closing rule, as the card's own
+      '<svg class="lock-rule lock-rule-end" viewBox="0 0 117 6" width="117" height="6" aria-hidden="true"><line x1="3" y1="3" x2="114" y2="3" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-dasharray="18,6,6,6,6,6,6,6,18,6,6,6,12,60"/></svg>' +   // a closing rule, as the card's own
       (onPage ? '<a class="lock-back" href="index.html#to-' + location.pathname.split('/').pop().replace(/\.html$/, '') + '">Back to home ←</a>' : '') +
       '</form>';
     v.classList.add('is-arriving');
