@@ -262,7 +262,11 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   }
   #intro .hero-portrait-in{ -webkit-mask-image:linear-gradient(to bottom, #000 58%, transparent 100%); mask-image:linear-gradient(to bottom, #000 58%, transparent 100%); }
   #intro > .hero-portrait.is-ready{ opacity:0.5; }
+  @media (min-width:721px) and (max-width:999px) and (orientation:portrait){ #intro > .hero-portrait.is-ready{ opacity:1; } }
   @media (min-width:1200px){ #intro > .hero-portrait.is-ready{ opacity:0.7; } }
+  /* the pixel field: from pinstripe 4 to the right edge, the full height of the section, no masks (the field fades itself) */
+  #intro > .hero-portrait.is-field{ top:0; left:calc(var(--grid-inset) + 3 * var(--grid-gap)); right:0; width:auto; height:100%; -webkit-mask-image:none; mask-image:none; }
+  #intro > .hero-portrait.is-field .hero-portrait-in{ -webkit-mask-image:none; mask-image:none; }
   @media (prefers-reduced-motion: reduce){ #intro > .hero-portrait{ transition:none; } }
   #intro .hero-portrait-in{ width:100%; height:100%; }
   #intro .hero-portrait canvas{ display:block; width:100%; height:100%; }
@@ -274,7 +278,10 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   #intro .hero-label{ font-size:0.95rem; font-weight:600; color:var(--accent-personal); margin:0 0 1.25rem; max-width:none; line-height:1.2; }
   #intro .hero-steps ol{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, calc(1.5 * var(--grid-gap))); }   /* tablet: 1.5 gaps each, so a pinstripe, a midpoint, a pinstripe */
   #intro .hero-steps li, #intro .hero-steps li:first-child{ padding:0 1.1rem 0 0; border-left:0; }   /* no rules between the steps: the grid is the rule */
+  #intro .step-num .stop{ color:var(--paper); }   /* the full stops after 01 / 02 / 03 are white; the numerals stay lime */
   #intro .step-num{ display:block; font-family:'Big Shoulders Display', sans-serif; font-weight:800; font-size:2.2rem; line-height:1; color:var(--accent-personal); }
+  /* the one swash: a Playfair ampersand in the signature lime (the site's one extra Playfair exception) */
+  #intro .amp{ font-family:'Playfair Display', serif; font-weight:700; font-synthesis:none; color:var(--lime, #ADD944); }
   #intro .step-h{ font-size:clamp(1.35rem, 2.1vw, 1.8rem); line-height:1; text-transform:uppercase; margin:0.4rem 0 0.55rem; }
   #intro .step-p{ margin:0; max-width:26ch; font-size:0.95rem; line-height:1.45; color:#B9B9B3; }
 
@@ -961,6 +968,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
       -webkit-mask-image:none; mask-image:none;
     }
     #intro > .hero-portrait.is-ready{ opacity:1; }
+    #intro > .hero-portrait.is-field{ left:0; height:52svh; }
     #intro h1{ font-size:clamp(2.3rem, 10.5vw, 3.4rem); font-weight:600; line-height:1.14; margin-bottom:1rem; }   /* lighter and smaller: it was crowding the top nav */
     #intro .hero-sub{ font-size:1.05rem; text-wrap:balance; margin-top:0.2rem; }
     #intro .hero-bio{ max-width:none; font-size:0.84rem; line-height:1.4; margin-top:0.75rem; }
@@ -1072,16 +1080,16 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
 <section id="intro" class="bookend" data-color="var(--ink)">
   <div class="hero-portrait"><div class="hero-portrait-in"><canvas id="hero-cv" role="img" aria-label="Portrait of Beau, pixelated at the edges, with the eyes in sharp focus"></canvas></div></div>
   <div>
-    <h1>I&rsquo;m Beau.<br>I solve problems.</h1>
-    <p class="hero-sub">Design is the tool I use to do that.</p>
+    <h1>I&rsquo;m Beau<br><span class="amp">&amp;</span> I solve problems</h1>
+    <p class="hero-sub">Design is how</p>
     <p class="hero-bio">I&rsquo;ve spent a decade solving friction wherever it shows up &mdash; retail checkout lines, enterprise dashboards, warehouse floors, even a polluted creek in S&atilde;o Paulo. Different problem, same process.</p>
     <div class="hero-steps">
       <div class="thread"><svg viewBox="0 0 90 6" width="90" height="6" aria-hidden="true"><line x1="3" y1="3" x2="87" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="12,4,4,4,4,4,4,4,4,4,12,4,12,4,4"/></svg></div>
       <p class="hero-label">The curt version</p>
       <ol>
-        <li><span class="step-num">01.</span><h2 class="step-h">Show up to work.</h2><p class="step-p">Work the shift. Sit in the closet. Get close enough to feel the problem.</p></li>
-        <li><span class="step-num">02.</span><h2 class="step-h">Listen. Learn.</h2><p class="step-p">Ask, watch, ask again, until I know what they need and why.</p></li>
-        <li><span class="step-num">03.</span><h2 class="step-h">Draw up a plan.</h2><p class="step-p">Sketch it in front of them. Change it until it works.</p></li>
+        <li><span class="step-num">01<span class="stop">.</span></span><h2 class="step-h">Show up</h2><p class="step-p">Work the shift. Sit in the closet. Get close enough to feel the problem.</p></li>
+        <li><span class="step-num">02<span class="stop">.</span></span><h2 class="step-h">Listen <span class="amp">&amp;</span> Learn</h2><p class="step-p">Ask, watch, ask again, until I know what they need and why.</p></li>
+        <li><span class="step-num">03<span class="stop">.</span></span><h2 class="step-h">Draw up a plan</h2><p class="step-p">Sketch it in front of them. Change it until it works.</p></li>
       </ol>
     </div>
     <a class="cta" href="#liteload">See the work &darr;</a>
@@ -1527,6 +1535,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
 (function(){
   var cv = document.getElementById('hero-cv'); if (!cv) return;
   var box = cv.parentNode.parentNode, ctx = cv.getContext('2d');
+  if (!/[?&]field=off/.test(location.search)) box.classList.add('is-field');
   var img = new Image(); img.src = 'images/hero/portrait.jpg';
   var FX = 0.58, FY = 0.38, GRAY = '190,190,184';   /* where the eyes sit in the picture; the leftover pixels stay grey so the copy leads */
   function level(){ var w = window.innerWidth; return w >= 900 ? [64, 128] : [40, 80]; }
@@ -1639,13 +1648,95 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     ctx.restore();
   }
 
+  /* tablet portrait: the same pixel field as the phone, laid over the face's shape inside the portrait box */
+  function drawField(W, H, dpr){
+    var Wc = W / dpr, Hc = H / dpr, cs = 11;
+    var dw = Wc * 1.08, s = dw / img.naturalWidth, dh = img.naturalHeight * s, ox = Wc - dw * 0.98, oy = 0.36 * Hc - 0.38 * dh;
+    var cols = Math.ceil(Wc / cs) + 1, rows = Math.ceil(Hc / cs) + 1;
+    var t = mk(cols, rows), tg = t.getContext('2d'); tg.imageSmoothingQuality = 'high';
+    tg.fillStyle = '#000'; tg.fillRect(0, 0, cols, rows);
+    tg.drawImage(img, ox / cs, oy / cs, dw / cs, dh / cs);
+    var px; try { px = tg.getImageData(0, 0, cols, rows).data; } catch (e) { return; }
+    ctx.save(); ctx.scale(dpr, dpr);
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++){
+      var x = i * cs, y = j * cs, lum = px[(j * cols + i) * 4] / 255;
+      var side = smooth(0.12, 0.5, (x + cs / 2) / Wc), top = smooth(0.02 * Hc, 0.1 * Hc, y), end = 1 - smooth(0.52 * Hc, 0.86 * Hc, y);
+      var p = Math.pow(Math.max(0, lum - 0.1) / 0.9, 1.0) * 1.15 * side * top * end;
+      if (hash(i, j) >= p) continue;
+      var kr = hash(i + 41, j + 7), k = kr < 0.3 ? 0.55 : (kr < 0.62 ? 1 : (kr < 0.84 ? 1.6 : (kr < 0.95 ? 2.3 : 3.2)));   /* tiny to big */
+      var m = Math.round(cs * k * (0.55 + 0.4 * hash(j + 3, i + 9))), a = (0.12 + 0.28 * hash(i + 11, j + 2)) * (0.5 + 0.5 * lum) * (k > 1.5 ? 0.8 : 1);
+      if (hash(i + 77, j + 19) < 0.13) a = Math.min(0.85, a * 2.4 + 0.2);   /* a few cells catch the light */
+      ctx.fillStyle = 'rgba(' + GRAY + ',' + a.toFixed(2) + ')';
+      ctx.fillRect(Math.round(x + (cs - m) / 2), Math.round(y + (cs - m) / 2), m, m);
+    }
+    ctx.restore();
+  }
+
+  /* desktop / laptop alternative (add ?field to the address to see it): the portrait as a pixel field.
+     One grid of square cells that get smaller and denser toward the eyes and bigger and sparser toward the edge of the head, brightness taken from the photo,
+     capped well below the copy's value, and none of it within 20% of the copy */
+  var FIELD = !/[?&]field=off/.test(location.search), VARI = (location.search.match(/[?&]field=([a-z0-9]+)/) || [0, 'air2'])[1];   /* ?field=off brings the old sharp portrait back; ?field=bold etc. show the alternates */
+  /* the default is air2: fine halftone dots, lots of air between them, so the portrait reads as a watermark under the copy. Alternates: a = base, bold / bolder = fewer & bigger, airy, half, air1, air3 */
+  var VARS = { a:{fs:5, gap:[0.7,0.25], keep:1}, bold:{fs:7, gap:[0.7,0.25], keep:0.85}, bolder:{fs:10, gap:[0.7,0.25], keep:0.8}, airy:{fs:5, gap:[0.42,0.2], keep:1}, half:{fs:5, gap:[0.7,0.25], keep:0.5},
+    air1:{fs:5, gap:[0.38,0.16], keep:1, al:0.8, br:0.05}, air2:{fs:5, gap:[0.3,0.12], keep:1, al:0.95, br:0.04}, air3:{fs:6, gap:[0.4,0.18], keep:0.85, al:0.62, br:0.04} };
+  function drawMosaic(W, H, dpr){
+    var V = VARS[VARI] || VARS.a, Wc = W / dpr, Hc = H / dpr, FS = V.fs, CAP = 190;
+    /* the face, a little smaller and pushed to the right, so all of it sits in the clear space beside the copy */
+    var s0 = Math.max(Wc / img.naturalWidth, Hc / img.naturalHeight), dw0 = img.naturalWidth * s0, dh0 = img.naturalHeight * s0;
+    var ox0 = Math.min(0, Math.max(Wc - dw0, Wc * 0.5 - FX * dw0)), oy0 = Math.min(0, Math.max(Hc - dh0, Hc * 0.4 - FY * dh0)), cy = oy0 + FY * dh0;
+    var crc = cv.getBoundingClientRect(), vw = window.innerWidth, ph = vw <= 720, inset = 0.04 * vw, gapx = (vw - 2 * inset) / (ph ? 4 : 6);
+    var p6 = inset + (ph ? 2.55 : 5) * gapx - crc.left;   /* the nose bridge sits on the second-to-last pinstripe and the right side of the head runs out to the last one (phone: the same two of its five) */
+    var fw = gapx * (ph ? 1.5 : 1.62), dw = fw * 2.19, dh = dw * img.naturalHeight / img.naturalWidth, cx = p6;   /* the head's size follows the grid, not the box */
+    cy = ph ? (function(){ var h1 = document.querySelector('#intro h1'); return h1 ? h1.getBoundingClientRect().top - crc.top + 34 : 190; })() : fw * 0.95 + 8;
+    var ox = cx - FX * dw, oy = cy - FY * dh;
+    FS = Math.max(4, Math.min(V.fs, gapx * V.fs / 221 * 1.0)); FS = Math.max(FS, 4);
+    var cols = Math.ceil(Wc / FS) + 6, rows = Math.ceil(Hc / FS) + 6;
+    var t = mk(cols, rows), tg = t.getContext('2d'); tg.imageSmoothingQuality = 'high'; tg.fillStyle = '#000'; tg.fillRect(0, 0, cols, rows);
+    tg.drawImage(img, ox / FS, oy / FS, dw / FS, dh / FS);
+    var px; try { px = tg.getImageData(0, 0, cols, rows).data; } catch (e) { return; }
+    /* the copy's rectangles, in the canvas's own coordinates */
+    var cr = cv.getBoundingClientRect(), rects = [], sel = ['#intro h1', '#intro .hero-sub', '#intro .hero-bio', '#intro .hero-steps', '#intro .cta'];
+    sel.forEach(function(q){ var el = document.querySelector(q); if (!el) return; var r = el.getBoundingClientRect(); if (r.width) rects.push([r.left - cr.left, r.top - cr.top, r.right - cr.left, r.bottom - cr.top]); });
+    var margin = ph ? 1 : Math.max(28, Math.min(95, vw * 0.066));
+    function clear(x, y){ var m = 1e9; for (var q = 0; q < rects.length; q++){ var r = rects[q], ddx = Math.max(r[0] - x, 0, x - r[2]), ddy = Math.max(r[1] - y, 0, y - r[3]); m = Math.min(m, Math.sqrt(ddx * ddx + ddy * ddy)); } var c = smooth(0, margin, m); return ph ? 1 : c; }   /* phone: there is no clear band, so the face stays faintly behind the headline instead of being erased by it */
+    var dmzX = inset + 5.5 * gapx - crc.left;   /* the DMZ: halfway between pinstripes 6 and 7, where the dot nav lives. The face thins out toward it and leaves only a few stragglers beyond */
+    function dmz(x){ return ph ? 1 : 1 - 0.93 * smooth(dmzX - 0.55 * gapx, dmzX + 0.05 * gapx, x); }
+    ctx.save(); ctx.scale(dpr, dpr);
+    var B = 6;   /* a block is 6 fine cells; it is cut into 1, 2, 3 or 6 cells a side */
+    for (var bj = 0; bj * B < rows; bj++) for (var bi = 0; bi * B < cols; bi++){
+      var bx = (bi + 0.5) * B * FS, by = (bj + 0.5) * B * FS;
+      var d = Math.sqrt(Math.pow((bx - cx) / fw, 2) + Math.pow((by - cy) / (fw * 1.2), 2));
+      var pick = hash(bi + 5, bj + 3), n = d < 0.42 ? 1 : d < 0.7 ? (pick < 0.6 ? 1 : 2) : d < 1.0 ? (pick < 0.3 ? 2 : pick < 0.75 ? 3 : 6) : (pick < 0.3 ? 3 : 6);   /* n: a cell's side in fine cells; small at the eyes, bigger toward the edge of the head */
+      var per = B / n, size = n * FS;
+      for (var cj = 0; cj < per; cj++) for (var ci = 0; ci < per; ci++){
+        var fi = bi * B + ci * n, fj = bj * B + cj * n, sum = 0, cnt = 0;
+        for (var a1 = 0; a1 < n; a1++) for (var b1 = 0; b1 < n; b1++){ var ii = fi + b1, jj = fj + a1; if (ii < cols && jj < rows){ sum += px[(jj * cols + ii) * 4]; cnt++; } }
+        if (!cnt) continue;
+        var lum = sum / cnt / 255, x = fi * FS, y = fj * FS, xc = x + size / 2, yc = y + size / 2;
+        if (lum < 0.13) continue;                                   /* the dark parts of the face (eyes, brows, nostrils, mouth line, hair) stay empty: that is what reads as a face */
+        var dd = Math.sqrt(Math.pow((xc - cx) / fw, 2) + Math.pow((yc - cy) / (fw * (yc > cy ? 0.78 : 1.25)), 2));   /* below the chin the field ends sooner: no stray cells hanging under it */
+        var keep = (0.3 + 0.7 * smooth(0.13, 0.5, lum)) * (1 - smooth(0.85, 1.25, dd)) * smooth(0, 0.05 * Hc, yc) * dmz(xc);
+        var hh = hash(fi * 3 + 1, fj * 7 + 2);
+        if (hh >= keep * V.keep * (n === 1 ? 1.15 : 1)) continue;
+        var w = clear(xc, yc); if (w < 0.04) continue;
+        var m = size * (V.gap[0] + V.gap[1] * hash(fj + 9, fi + 4)), g = Math.min(CAP, 50 + lum * 165 * (0.8 + 0.4 * hash(fi + 21, fj + 8)));
+        var al = (0.35 + 0.4 * hash(fi + 31, fj + 17)) * w * (V.al || 1);
+        if (hash(fi + 77, fj + 19) < (V.br === undefined ? 0.1 : V.br)){ g = Math.min(CAP, g + 45); al = Math.min(0.9, al * 1.4 + 0.12) * w; }   /* a few cells catch the light, still well under the copy */
+        ctx.fillStyle = 'rgba(' + g.toFixed(0) + ',' + g.toFixed(0) + ',' + (g - 6).toFixed(0) + ',' + al.toFixed(2) + ')';
+        ctx.fillRect(Math.round(xc - m / 2), Math.round(yc - m / 2), Math.max(2, Math.round(m)), Math.max(2, Math.round(m)));
+      }
+    }
+    ctx.restore();
+  }
+
   function draw(){
     if (!img.complete || !img.naturalWidth) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(box.clientWidth * dpr), H = Math.round(box.clientHeight * dpr);
     if (!W || !H) return;
     cv.width = W; cv.height = H;
     var w = window.innerWidth;
-    if (w >= 1200) drawFull(W, H, dpr, false); else if (w > 720) drawFull(W, H, dpr, true); else drawPhone(W, H, dpr);
+    if (FIELD) { box.style.opacity = w <= 720 ? '0.23' : '1';   /* phone: almost invisible, 10-15% at its brightest, so it can run straight through the copy */
+      drawMosaic(W, H, dpr); } else if (w >= 1200) drawFull(W, H, dpr, false); else if (w > 720) { if (w < 1000 && window.matchMedia('(orientation: portrait)').matches) drawField(W, H, dpr); else drawFull(W, H, dpr, true); } else drawPhone(W, H, dpr);
     box.classList.add('is-ready');
   }
   var raf; function queue(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
