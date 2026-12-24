@@ -1,6 +1,6 @@
 // Beau.1 · v1.7.4
 // Site-wide helpers.
-// 1. Morse breaks: the single "BP" pattern stretched to fill the break exactly, so the line always ends on the
+// 1. Horizontal breaks: one dash rhythm (the pinstripes') stretched to fill the break exactly, so the line always ends on the
 //    pinstripe it is stretched to (pinstripe 2 -> 4).
 // 2. Phones: a thin progress bar beside the card (lime on Creative Endeavors, the No. button's color on a case study).
 // 3. Every page: cards fade in, and every element rises into place as it enters (and as you scroll to it).
@@ -55,17 +55,14 @@
     if (!(document.activeElement && document.activeElement.matches && document.activeElement.matches('input, textarea'))){ document.documentElement.classList.remove('is-typing'); window.dispatchEvent(new Event('resize')); }
   }, 250); });
 
-  var BP = [3,1,1,1,1,1,1,1,1,1,3,1,3,1,1];
-  var SW = 1.5;   /* Morse line weight: half of the original 3 */
-
+  /* Horizontal breaks: the pinstripes' own rhythm, 3px on and 2px off at 1px, laid on its side. The verticals are the hush (white at 55%);
+     the horizontals are the same dash at full colour, because they mark a break. The run always ends on a dash. */
   function drawThread(el){
     var W = el.getBoundingClientRect().width;
     if (W < 40) return;
-    var u = (W - SW) / 21, dash = [];
-    for (var j = 0; j < BP.length; j++) dash.push((BP[j] * u).toFixed(2));
-    el.innerHTML = '<svg width="' + W.toFixed(1) + '" height="6" viewBox="0 0 ' + W.toFixed(1) + ' 6" aria-hidden="true">' +
-      '<line x1="' + (SW / 2) + '" y1="3" x2="' + (SW / 2 + 21 * u).toFixed(2) + '" y2="3" stroke="currentColor" stroke-width="' + SW +
-      '" stroke-linecap="round" stroke-dasharray="' + dash.join(',') + '"/></svg>';
+    var n = Math.round((W + 2) / 5), L = 5 * n - 2;
+    el.innerHTML = '<svg width="' + W.toFixed(1) + '" height="6" viewBox="0 0 ' + L + ' 6" preserveAspectRatio="none" aria-hidden="true">' +
+      '<line x1="0" y1="3.5" x2="' + L + '" y2="3.5" stroke="currentColor" stroke-width="1" stroke-dasharray="3,2"/></svg>';
   }
   function drawAll(){
     var t = document.querySelectorAll('.thread');
@@ -787,14 +784,14 @@
     var id = 'lock-' + Math.random().toString(36).slice(2, 8);
     v.innerHTML = '<form class="lock-form" novalidate>' +
       '<span class="lock-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>' +
-      '<svg class="lock-rule" viewBox="0 0 117 6" width="117" height="6" aria-hidden="true"><line x1="3" y1="3" x2="114" y2="3" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-dasharray="18,6,6,6,6,6,6,6,18,6,6,6,12,60"/></svg>' +   // seven dashes, unevenly
+      '<svg class="lock-rule" viewBox="0 0 118 6" width="118" height="6" aria-hidden="true"><line x1="0" y1="3.5" x2="118" y2="3.5" stroke="currentColor" stroke-width="1" stroke-dasharray="3,2"/></svg>' +   // seven dashes, unevenly
       '<p class="lock-title">' + name + ' is under NDA</p>' +
       '<p class="lock-note">Enter the password to see the work, or <a href="about.html">get in touch</a> for access.</p>' +
       '<div class="lock-row"><label class="sr-only" for="' + id + '">Password</label>' +
       '<input id="' + id + '" type="password" autocomplete="current-password" placeholder="Password" required>' +
       '<button type="submit">Unlock</button></div>' +
       '<p class="lock-error" role="status" aria-live="polite"></p>' +
-      '<svg class="lock-rule lock-rule-end" viewBox="0 0 117 6" width="117" height="6" aria-hidden="true"><line x1="3" y1="3" x2="114" y2="3" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-dasharray="18,6,6,6,6,6,6,6,18,6,6,6,12,60"/></svg>' +   // a closing rule, as the card's own
+      '<svg class="lock-rule lock-rule-end" viewBox="0 0 118 6" width="118" height="6" aria-hidden="true"><line x1="0" y1="3.5" x2="118" y2="3.5" stroke="currentColor" stroke-width="1" stroke-dasharray="3,2"/></svg>' +   // a closing rule, as the card's own
       (onPage ? '<a class="lock-back" href="index.html#to-' + location.pathname.split('/').pop().replace(/\.html$/, '') + '">Back to home ←</a>' : '') +
       '</form>';
     v.classList.add('is-arriving');

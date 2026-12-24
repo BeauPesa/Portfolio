@@ -274,13 +274,23 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   #intro .hero-sub{ font-size:clamp(1.15rem, 1.7vw, 1.5rem); line-height:1.3; max-width:none; margin:0; color:var(--accent-personal); }
   #intro .hero-bio{ max-width:var(--thread-w); margin:1.1rem 0 0; font-size:clamp(0.95rem, 1.15vw, 1.08rem); line-height:1.5; color:#B9B9B3; }   /* two pinstripe gaps wide, like the Morse line */
   #intro .hero-steps{ margin-top:calc(var(--hs) - 0.45rem); padding-top:0; }   /* the bio's line-height adds air above the Morse line; this evens it out to the eye */
-  #intro .thread{ color:var(--accent-personal); margin:0 0 calc(var(--hs) + 0.45rem); }
+  #intro .thread{ color:var(--grid-line-fg); margin:0 0 calc(var(--hs) + 0.45rem); }   /* on the dark: the pinstripes' own white, same dash */
+  @media (min-width: 721px){ #intro .hero-steps .thread{ width:calc(3 * var(--grid-gap)); } }   /* the break runs pinstripe 2 to pinstripe 5 */
   #intro .hero-label{ font-size:0.95rem; font-weight:600; color:var(--accent-personal); margin:0 0 1.25rem; max-width:none; line-height:1.2; }
   #intro .hero-steps ol{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, calc(1.5 * var(--grid-gap))); }   /* tablet: 1.5 gaps each, so a pinstripe, a midpoint, a pinstripe */
   #intro .hero-steps li, #intro .hero-steps li:first-child{ padding:0 1.1rem 0 0; border-left:0; }   /* no rules between the steps: the grid is the rule */
-  #intro .step-num .stop{ color:var(--paper); }   /* the full stops after 01 / 02 / 03 are white; the numerals stay lime */
-  #intro .step-num{ display:block; font-family:'Big Shoulders Display', sans-serif; font-weight:800; font-size:2.2rem; line-height:1; color:var(--accent-personal); }
+  /* the step numbers keep the case badges' "No. ---" + Playfair numeral, inverted: no disc, just lime type */
+  #intro .step-num.badge-link{ width:auto; height:auto; border-radius:0; background:none; box-shadow:none; border:0; color:var(--accent-personal); justify-content:flex-start; font-size:2.2rem; line-height:1; margin-bottom:0.55rem; padding-bottom:0.3em; margin-left:3px; pointer-events:none; }   /* the 3px cancels the badge's own -3px nudge on "No.", so it lines up with the text edge */
+  /* Hover: the full case-badge state (ink disc, lime numerals, soft ring) blooms up behind the numeral.
+     Drawn as a pseudo-element so the resting layout never shifts. Hover-capable pointers only. */
+  #intro .step-num.badge-link{ isolation:isolate; }
+  #intro .step-num .badge-inner{ position:relative; }
+  #intro .step-num .badge-inner::before{ content:""; position:absolute; z-index:-1; left:50%; top:44%; width:2.1em; height:2.1em; box-sizing:border-box; border-radius:50%; background:var(--badge-text); border:4px solid var(--badge-color-30); box-shadow:0 8px 20px rgba(0,0,0,0.35); opacity:0; transform:translate(-50%,-50%) scale(.55); transition:opacity .25s var(--ease), transform .25s var(--ease); pointer-events:none; }
+  @media (hover:hover){
+    #intro .hero-steps li:hover .step-num .badge-inner::before{ opacity:1; transform:translate(-50%,-50%) scale(1.08); }
+  }
   /* the one swash: a Playfair ampersand in the signature lime (the site's one extra Playfair exception) */
+  #intro .plus{ color:var(--lime, #ADD944); font-weight:inherit; }
   #intro .amp{ font-family:'Playfair Display', serif; font-weight:700; font-synthesis:none; color:var(--lime, #ADD944); }
   #intro .step-h{ font-size:clamp(1.35rem, 2.1vw, 1.8rem); line-height:1; text-transform:uppercase; margin:0.4rem 0 0.55rem; }
   #intro .step-p{ margin:0; max-width:26ch; font-size:0.95rem; line-height:1.45; color:#B9B9B3; }
@@ -289,8 +299,8 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     #intro .hero-bio{ max-width:calc(3 * var(--grid-gap)); }
     #intro .hero-steps{ width:calc(4 * var(--grid-gap)); }   /* more vertical, less horizontal: one step per row, ending on a pinstripe */
     #intro .hero-steps ol{ grid-template-columns:1fr; gap:1.2rem; }
-    #intro .hero-steps li, #intro .hero-steps li:first-child{ display:grid; grid-template-columns:3.2rem 1fr; padding:0; }
-    #intro .step-num{ grid-row:1 / span 2; }
+    #intro .hero-steps li, #intro .hero-steps li:first-child{ display:grid; grid-template-columns:4.2rem 1fr; padding:0; }
+    #intro .step-num.badge-link{ grid-row:1 / span 2; margin-bottom:0; font-size:1.8rem; }
     #intro .step-h{ margin:0.1rem 0 0.3rem; }
     #intro .step-p{ max-width:none; }
   }
@@ -977,15 +987,14 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     #intro .hero-label{ margin-bottom:0.9rem; }
     #intro .cta{ margin-top:1.5rem; }
     #intro .hero-steps li, #intro .hero-steps li:first-child{
-      display:grid; grid-template-columns:2.6rem 1fr; padding:0; border-left:0;
+      display:grid; grid-template-columns:3.6rem 1fr; padding:0; border-left:0;
     }
-    #intro .step-num{ grid-row:1 / span 2; font-size:1.9rem; }
+    #intro .step-num.badge-link{ grid-row:1 / span 2; margin-bottom:0; font-size:1.6rem; }
     #intro .step-h{ margin:0.1rem 0 0.35rem; font-size:1.45rem; }
     #intro .step-p{ display:none; }   /* the curt version stays curt: it has to fit above the nav */
-    #intro .hero-steps li, #intro .hero-steps li:first-child{ grid-template-columns:2.6rem 1fr; align-items:baseline; }
-    #intro .step-num{ grid-row:auto; font-size:1.6rem; }
+    #intro .hero-steps li, #intro .hero-steps li:first-child{ grid-template-columns:3rem 1fr; align-items:baseline; }
+    #intro .step-num.badge-link{ grid-row:auto; margin-bottom:0; padding-bottom:0.25em; font-size:1.35rem; }
     #intro .step-h{ margin:0; font-weight:600; }
-    #intro .step-num{ font-weight:600; }
   }
 </style>
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var f=JSON.parse(sessionStorage.getItem('cardFlight')||'null');if(f&&f.id&&Date.now()-f.t<5000&&location.pathname.split('/').pop()===f.id+'.html')d.classList.add('flight');}catch(e){}setTimeout(function(){if(!(window.__siteReady>=2))d.classList.remove('js','flight');},2500);})();</script>
@@ -1086,9 +1095,9 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     <div class="hero-steps">
       <div class="thread"><svg viewBox="0 0 90 6" width="90" height="6" aria-hidden="true"><line x1="3" y1="3" x2="87" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="12,4,4,4,4,4,4,4,4,4,12,4,12,4,4"/></svg></div>
       <ol>
-        <li><span class="step-num">01<span class="stop">.</span></span><h2 class="step-h">Show up</h2><p class="step-p">Work the shift. Sit in the closet. Get close enough to feel the problem.</p></li>
-        <li><span class="step-num">02<span class="stop">.</span></span><h2 class="step-h">Listen <span class="amp">&amp;</span> Learn</h2><p class="step-p">Ask, watch, ask again, until I know what they need and why.</p></li>
-        <li><span class="step-num">03<span class="stop">.</span></span><h2 class="step-h">Draw up a plan</h2><p class="step-p">Sketch it in front of them. Change it until it works.</p></li>
+        <li><span class="step-num badge-link" style="--badge-color:#ADD944; --badge-color-30:rgba(173,217,68,0.3); --badge-text:#101114;"><span class="badge-inner"><span class="no">No.<svg class="no-underline" viewBox="0 0 18 4" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="2" x2="4" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="7" y1="2" x2="10" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="14" y1="2" x2="17" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></span><span class="num">1</span></span></span><h2 class="step-h">Show up</h2><p class="step-p">Work the shift. Sit in the closet. Get close enough to feel the problem.</p></li>
+        <li><span class="step-num badge-link" style="--badge-color:#ADD944; --badge-color-30:rgba(173,217,68,0.3); --badge-text:#101114;"><span class="badge-inner"><span class="no">No.<svg class="no-underline" viewBox="0 0 18 4" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="2" x2="4" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="7" y1="2" x2="10" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="14" y1="2" x2="17" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></span><span class="num">2</span></span></span><h2 class="step-h">Listen <span class="plus">+</span> Learn</h2><p class="step-p">Ask, watch, ask again, until I know what they need and why.</p></li>
+        <li><span class="step-num badge-link" style="--badge-color:#ADD944; --badge-color-30:rgba(173,217,68,0.3); --badge-text:#101114;"><span class="badge-inner"><span class="no">No.<svg class="no-underline" viewBox="0 0 18 4" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="2" x2="4" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="7" y1="2" x2="10" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="14" y1="2" x2="17" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></span><span class="num">3</span></span></span><h2 class="step-h">Draw up a plan</h2><p class="step-p">Sketch it in front of them. Change it until it works.</p></li>
       </ol>
     </div>
     <a class="cta" href="#liteload">See the work &darr;</a>
@@ -1683,10 +1692,10 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     /* the face, a little smaller and pushed to the right, so all of it sits in the clear space beside the copy */
     var s0 = Math.max(Wc / img.naturalWidth, Hc / img.naturalHeight), dw0 = img.naturalWidth * s0, dh0 = img.naturalHeight * s0;
     var ox0 = Math.min(0, Math.max(Wc - dw0, Wc * 0.5 - FX * dw0)), oy0 = Math.min(0, Math.max(Hc - dh0, Hc * 0.4 - FY * dh0)), cy = oy0 + FY * dh0;
-    var crc = cv.getBoundingClientRect(), vw = window.innerWidth, ph = vw <= 720, inset = 0.04 * vw, gapx = (vw - 2 * inset) / (ph ? 4 : 6);
+    var crc = cv.getBoundingClientRect(), vw = window.innerWidth, ph = vw <= 720, tp = !ph && vw < 1000 && window.matchMedia('(orientation: portrait)').matches, inset = 0.04 * vw, gapx = (vw - 2 * inset) / (ph ? 4 : 6);
     var p6 = inset + (ph ? 2.55 : 5) * gapx - crc.left;   /* the nose bridge sits on the second-to-last pinstripe and the right side of the head runs out to the last one (phone: the same two of its five) */
-    var fw = gapx * (ph ? 1.5 : 1.62), dw = fw * 2.19, dh = dw * img.naturalHeight / img.naturalWidth, cx = p6;   /* the head's size follows the grid, not the box */
-    cy = ph ? (function(){ var h1 = document.querySelector('#intro h1'); return h1 ? h1.getBoundingClientRect().top - crc.top + 34 : 190; })() : fw * 0.95 + 8;
+    var fw = gapx * (ph ? 1.5 : tp ? 1.0 : 1.62), dw = fw * 2.19, dh = dw * img.naturalHeight / img.naturalWidth, cx = p6;   /* the head's size follows the grid, not the box */
+    cy = ph ? (function(){ var h1 = document.querySelector('#intro h1'); return h1 ? h1.getBoundingClientRect().top - crc.top + 34 : 190; })() : tp ? fw * 0.82 + 6 : fw * 1.25 + 8;   /* laptop / desktop: the eyes sit beside the bio, not beside the end of the headline */
     var ox = cx - FX * dw, oy = cy - FY * dh;
     FS = Math.max(4, Math.min(V.fs, gapx * V.fs / 221 * 1.0)); FS = Math.max(FS, 4);
     var cols = Math.ceil(Wc / FS) + 6, rows = Math.ceil(Hc / FS) + 6;
@@ -1695,9 +1704,20 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     var px; try { px = tg.getImageData(0, 0, cols, rows).data; } catch (e) { return; }
     /* the copy's rectangles, in the canvas's own coordinates */
     var cr = cv.getBoundingClientRect(), rects = [], sel = ['#intro h1', '#intro .hero-sub', '#intro .hero-bio', '#intro .hero-steps', '#intro .cta'];
-    sel.forEach(function(q){ var el = document.querySelector(q); if (!el) return; var r = el.getBoundingClientRect(); if (r.width) rects.push([r.left - cr.left, r.top - cr.top, r.right - cr.left, r.bottom - cr.top]); });
+    /* keep-out follows the actual text lines, not the (much wider) boxes they sit in; the button keeps its own outline */
+    sel.forEach(function(q){
+      var el = document.querySelector(q); if (!el) return;
+      if (q === '#intro .cta'){ var r = el.getBoundingClientRect(); if (r.width) rects.push([r.left - cr.left, r.top - cr.top, r.right - cr.left, r.bottom - cr.top]); return; }
+      var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = tw.nextNode())){
+        if (!n.nodeValue.trim()) continue;
+        var rg = document.createRange(); rg.selectNodeContents(n);
+        var cl = rg.getClientRects();
+        for (var k = 0; k < cl.length; k++){ var t = cl[k]; if (t.width > 1 && t.height > 1) rects.push([t.left - cr.left, t.top - cr.top, t.right - cr.left, t.bottom - cr.top]); }
+      }
+    });
     var margin = ph ? 1 : Math.max(28, Math.min(95, vw * 0.066));
-    function clear(x, y){ var m = 1e9; for (var q = 0; q < rects.length; q++){ var r = rects[q], ddx = Math.max(r[0] - x, 0, x - r[2]), ddy = Math.max(r[1] - y, 0, y - r[3]); m = Math.min(m, Math.sqrt(ddx * ddx + ddy * ddy)); } var c = smooth(0, margin, m); return ph ? 1 : c; }   /* phone: there is no clear band, so the face stays faintly behind the headline instead of being erased by it */
+    function clear(x, y){ var m = 1e9; for (var q = 0; q < rects.length; q++){ var r = rects[q], ddx = Math.max(r[0] - x, 0, x - r[2]), ddy = Math.max(r[1] - y, 0, y - r[3]); m = Math.min(m, Math.sqrt(ddx * ddx + ddy * ddy)); } var c = smooth(0, margin, m); return ph ? 1 : tp ? 0.3 + 0.7 * c : c; }   /* phone: there is no clear band, so the face stays faintly behind the headline instead of being erased by it */
     var dmzX = inset + 5.5 * gapx - crc.left;   /* the DMZ: halfway between pinstripes 6 and 7, where the dot nav lives. The face thins out toward it and leaves only a few stragglers beyond */
     function dmz(x){ return ph ? 1 : 1 - 0.93 * smooth(dmzX - 0.55 * gapx, dmzX + 0.05 * gapx, x); }
     ctx.save(); ctx.scale(dpr, dpr);
@@ -1744,6 +1764,39 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   if (window.ResizeObserver) new ResizeObserver(queue).observe(box);
 })();
 </script>
-<script src="site.js?v=1.7.5"></script>
+<script src="site.js?v=1.7.9"></script>
+<script>
+/* Hero only: drop the left nav so its top edge sits on the cap-top of the "I" in "I'm Beau".
+   Measured from the font's real metrics, so it holds at every width. Eases back to the normal
+   40px as soon as the page scrolls, so the other sections and the badge docking are untouched. */
+(function(){
+  var nav = document.getElementById('icon-nav'), h1 = document.querySelector('#intro h1');
+  if (!nav || !h1) return;
+  nav.style.transition = 'top .3s cubic-bezier(.2,.7,.2,1)';
+  var target = null;
+  function measure(){
+    if (window.innerWidth <= 720) { target = null; return; }   // phone: nav lives in the bottom dock
+    var cs = getComputedStyle(h1), c = document.createElement('canvas').getContext('2d');
+    c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var m = c.measureText('I'), lh = parseFloat(cs.lineHeight);
+    var asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
+    var baseline = h1.getBoundingClientRect().top + window.scrollY + (lh - (asc + desc)) / 2 + asc;
+    target = Math.round(baseline - m.actualBoundingBoxAscent);
+  }
+  function apply(){
+    if (!settled) return;
+    if (target == null) { nav.style.top = ''; return; }
+    nav.style.top = (window.scrollY < 8 ? target : 40) + 'px';
+  }
+  var settled = false;
+  function all(){ settled = true; measure(); apply(); }
+  window.addEventListener('scroll', apply, {passive:true});
+  window.addEventListener('resize', function(){ if (settled) all(); });
+  /* The hero text slides up during its entrance, so measure once that has settled (nav glides down to meet it). */
+  setTimeout(all, 1700);
+  window.addEventListener('load', function(){ setTimeout(all, 1700); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(all, 1700); });
+})();
+</script>
 </body>
 </html>
