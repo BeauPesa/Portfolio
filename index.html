@@ -27,7 +27,14 @@
 html.ret-wait body > *:not(#grid-lines-global):not(#bg-layer){ visibility:hidden; }
 html.ret-fading body > *:not(#grid-lines-global):not(#bg-layer){ opacity:0; }
 html.ret-in body > *:not(#grid-lines-global):not(#bg-layer){ opacity:1; transition: opacity 0.32s ease; }
-html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:none !important; }</style>
+html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:none !important; }  /* The step numbers are off for now: the verbs carry the order on their own, and the row above each title was busy. Delete this block to bring them back. */
+  #intro .hero-steps .step-num{ display:none !important; }
+  #intro .hero-steps li, #intro .hero-steps li:first-child{ grid-template-columns:1fr !important; }
+  /* 1, 2, 3 as a Playfair numeral in front of each verb: same line as the title, so no extra row */
+  #intro .hero-steps ol{ counter-reset:step; }
+  #intro .hero-steps li{ counter-increment:step; }
+  #intro .step-h::before{ content:counter(step) "."; font-family:'Playfair Display', serif; font-weight:700; font-synthesis:none; font-variant-numeric:lining-nums; text-transform:none; color:var(--lime, #ADD944); margin-right:0.28em; }
+</style>
 <title>Beau Pesa — Portfolio</title>
 <link rel="preload" href="fonts/big-shoulders-display-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -290,9 +297,12 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     #intro .hero-steps li:hover .step-num .badge-inner::before{ opacity:1; transform:translate(-50%,-50%) scale(1.08); }
   }
   /* the one swash: a Playfair ampersand in the signature lime (the site's one extra Playfair exception) */
+  #intro .hero-a, #intro .hero-b, #intro .hero-c{ display:contents; }   /* three sections on phones (below); invisible everywhere else */
+  #intro .hero-b .thread-b, #intro .hero-c .thread-c, #intro br.mb{ display:none; }
   #intro .plus{ color:var(--lime, #ADD944); font-weight:inherit; }
+  #intro .proc{ color:var(--lime, #ADD944); font-weight:600; }   /* the word that points at the Process section */
   #intro .amp{ font-family:'Playfair Display', serif; font-weight:700; font-synthesis:none; color:var(--lime, #ADD944); }
-  #intro .step-h{ font-size:clamp(1.35rem, 2.1vw, 1.8rem); line-height:1; text-transform:uppercase; margin:0.4rem 0 0.55rem; }
+  #intro .step-h{ font-size:clamp(1.35rem, 2.1vw, 1.8rem); line-height:1; text-transform:none; margin:0.4rem 0 0.55rem; }
   #intro .step-p{ margin:0; max-width:26ch; font-size:0.95rem; line-height:1.45; color:#B9B9B3; }
 
   @media (min-width: 721px) and (max-width: 999px){
@@ -970,8 +980,8 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
       padding-top:calc(19vh);  padding-top:calc(19svh);
       --hs:1.15rem;
       padding-bottom:6rem;
-      padding-left:calc(var(--grid-inset) + 0.8 * var(--mobile-grid-gap));   /* clear of the social icons */
-      padding-right:calc(var(--grid-inset) + 0.1 * var(--mobile-grid-gap));
+      padding-left:calc(var(--grid-inset) + var(--mobile-grid-gap));   /* the copy starts on the second pinstripe, clear of the social icons */
+      padding-right:calc(100vw - var(--grid-inset) - 3.5 * var(--mobile-grid-gap));   /* and stops halfway between pinstripes 4 and 5: nothing runs past that gutter */
     }
     #intro > .hero-portrait{
       top:0; left:0; right:0; width:auto; height:52vh; height:52svh;
@@ -979,13 +989,29 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     }
     #intro > .hero-portrait.is-ready{ opacity:1; }
     #intro > .hero-portrait.is-field{ left:0; height:52svh; }
-    #intro h1{ font-size:clamp(2.3rem, 10.5vw, 3.4rem); font-weight:600; line-height:1.14; margin-bottom:1rem; }   /* lighter and smaller: it was crowding the top nav */
+    #intro h1{ font-size:clamp(2.3rem, 10.5vw, 3.4rem); font-weight:600; line-height:1.14; margin-bottom:1rem; }   /* three lines, so the ampersand keeps the size and stays inside the gutter */
+    #intro br.mb{ display:inline; }
+    /* three sections, spread down the screen with a Morse break between each: who + what, why, how */
+    #intro{ --pt:max(84px, calc(50svh - 271px - 10vw)); padding-top:var(--pt); padding-bottom:calc(6rem + 1svh); }   /* the bio is centred on the social icons (which sit at mid-height); never closer than 84px to the pill dots */
+    #intro{ --bg:2.1rem; }   /* the air above and below each Morse break: identical, so every break sits exactly halfway between its two sections */
+    #intro > div:not(.hero-portrait){ align-self:stretch; display:flex; flex-direction:column; min-height:calc(100svh - var(--pt) - 46.8px - env(safe-area-inset-bottom, 0px)); }   /* reaches down to the top of the bottom nav */
+    #intro .hero-c{ flex:1 1 auto; display:grid; grid-template-rows:auto 1fr auto 1fr auto 2fr; }   /* steps, [air], break, [air], button, [twice the air]: the break is exactly halfway between the steps and the button, and the button halfway between the steps and the bottom nav */
+    #intro .hero-c .thread-c{ display:block; margin:0; grid-row:3; }
+    #intro .hero-c .hero-steps{ grid-row:1; }
+    #intro .hero-c .cta{ grid-row:5; }
+    #intro .hero-a, #intro .hero-b{ display:block; flex:none; }
+    #intro .hero-sub{ margin-bottom:0; }
+    #intro .hero-b .thread-b{ display:block; margin:var(--bg) 0; }
+    #intro .hero-bio{ margin:0; }
+    #intro .hero-steps{ margin-top:var(--bg); }
+    #intro .hero-steps .thread{ margin:0 0 var(--bg); }
+    #intro .cta{ margin-top:2.6rem; }   /* lighter and smaller: it was crowding the top nav */
     #intro .hero-sub{ font-size:1.05rem; text-wrap:balance; margin-top:0.2rem; }
     #intro .hero-bio{ max-width:none; font-size:0.84rem; line-height:1.4; margin-top:0.75rem; }
     #intro .hero-label{ display:none; }   /* the Morse line already says 'here begins the list' */
-    #intro .hero-steps ol{ grid-template-columns:1fr; gap:0.7rem; }
+    #intro .hero-steps ol{ grid-template-columns:1fr; gap:0.6rem; }
     #intro .hero-label{ margin-bottom:0.9rem; }
-    #intro .cta{ margin-top:1.5rem; }
+    #intro .cta{ margin:0; align-self:start; justify-self:start; }   /* the button sits halfway between the last step and the top of the bottom nav */
     #intro .hero-steps li, #intro .hero-steps li:first-child{
       display:grid; grid-template-columns:3.6rem 1fr; padding:0; border-left:0;
     }
@@ -1089,9 +1115,15 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
 <section id="intro" class="bookend" data-color="var(--ink)">
   <div class="hero-portrait"><div class="hero-portrait-in"><canvas id="hero-cv" role="img" aria-label="Portrait of Beau, pixelated at the edges, with the eyes in sharp focus"></canvas></div></div>
   <div>
-    <h1>I&rsquo;m Beau<br><span class="amp">&amp;</span> I solve problems</h1>
+    <div class="hero-a">
+    <h1>I&rsquo;m Beau<br><span class="amp">&amp;</span> I solve<br class="mb"> problems</h1>
     <p class="hero-sub">Design is how</p>
-    <p class="hero-bio">I&rsquo;ve spent a decade solving friction wherever it shows up &mdash; retail checkout lines, enterprise dashboards, warehouse floors, even a polluted creek in S&atilde;o Paulo. Different problem, same <span class="plus">process</span>.</p>
+    </div>
+    <div class="hero-b">
+    <div class="thread thread-b"><svg viewBox="0 0 90 6" width="90" height="6" aria-hidden="true"><line x1="3" y1="3" x2="87" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="12,4,4,4,4,4,4,4,4,4,12,4,12,4,4"/></svg></div>
+    <p class="hero-bio">I&rsquo;ve spent a decade solving friction wherever it shows up &mdash; retail checkout lines, enterprise dashboards, warehouse floors, even a polluted creek in S&atilde;o Paulo. Different problem, same <span class="proc">process</span>.</p>
+    </div>
+    <div class="hero-c">
     <div class="hero-steps">
       <div class="thread"><svg viewBox="0 0 90 6" width="90" height="6" aria-hidden="true"><line x1="3" y1="3" x2="87" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="12,4,4,4,4,4,4,4,4,4,12,4,12,4,4"/></svg></div>
       <ol>
@@ -1100,7 +1132,9 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
         <li><span class="step-num badge-link" style="--badge-color:#ADD944; --badge-color-30:rgba(173,217,68,0.3); --badge-text:#101114;"><span class="badge-inner"><span class="no">No.<svg class="no-underline" viewBox="0 0 18 4" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="2" x2="4" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="7" y1="2" x2="10" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="14" y1="2" x2="17" y2="2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></span><span class="num">3</span></span></span><h2 class="step-h">Draw up a plan</h2><p class="step-p">Sketch it in front of them. Change it until it works.</p></li>
       </ol>
     </div>
+    <div class="thread thread-c"><svg viewBox="0 0 90 6" width="90" height="6" aria-hidden="true"><line x1="3" y1="3" x2="87" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="12,4,4,4,4,4,4,4,4,4,12,4,12,4,4"/></svg></div>
     <a class="cta" href="#liteload">See the work &darr;</a>
+    </div>
   </div>
 </section>
 
@@ -1698,9 +1732,14 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     cy = ph ? (function(){ var h1 = document.querySelector('#intro h1'); return h1 ? h1.getBoundingClientRect().top - crc.top + 34 : 190; })() : tp ? fw * 0.82 + 6 : fw * 1.25 + 8;   /* laptop / desktop: the eyes sit beside the bio, not beside the end of the headline */
     var ox = cx - FX * dw, oy = cy - FY * dh;
     FS = Math.max(4, Math.min(V.fs, gapx * V.fs / 221 * 1.0)); FS = Math.max(FS, 4);
-    var cols = Math.ceil(Wc / FS) + 6, rows = Math.ceil(Hc / FS) + 6;
+    /* Lock the cells to the pinstripes: a whole number of cells (a multiple of 6, so whole blocks too) fits in each gap, and the lattice
+       starts on a pinstripe, so every pinstripe runs along a cell edge, between squares, never through one. */
+    var gapL = (vw - 2 * inset - 1) / (ph ? 4 : 6);   /* the drawn lines sit 1px (their own width) inside the last one, so their real spacing is a hair under gapx */
+    FS = gapL / Math.max(6, Math.round(gapx / FS / 6) * 6);
+    var B6 = 6 * FS, phase0 = ((((inset + 0.5 - crc.left) % B6) + B6) % B6) - B6;   /* cell edges run down the centre of each line, and so do the block edges (blocks of 6 cells; one block of lead-in to the left) */
+    var cols = Math.ceil(Wc / FS) + 12, rows = Math.ceil(Hc / FS) + 6;
     var t = mk(cols, rows), tg = t.getContext('2d'); tg.imageSmoothingQuality = 'high'; tg.fillStyle = '#000'; tg.fillRect(0, 0, cols, rows);
-    tg.drawImage(img, ox / FS, oy / FS, dw / FS, dh / FS);
+    tg.drawImage(img, (ox - phase0) / FS, oy / FS, dw / FS, dh / FS);
     var px; try { px = tg.getImageData(0, 0, cols, rows).data; } catch (e) { return; }
     /* the copy's rectangles, in the canvas's own coordinates */
     var cr = cv.getBoundingClientRect(), rects = [], sel = ['#intro h1', '#intro .hero-sub', '#intro .hero-bio', '#intro .hero-steps', '#intro .cta'];
@@ -1723,12 +1762,14 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     ctx.save(); ctx.scale(dpr, dpr);
     var B = 6;   /* a block is 6 fine cells; it is cut into 1, 2, 3 or 6 cells a side */
     for (var bj = 0; bj * B < rows; bj++) for (var bi = 0; bi * B < cols; bi++){
-      var bx = (bi + 0.5) * B * FS, by = (bj + 0.5) * B * FS;
+      var bx = phase0 + (bi + 0.5) * B * FS, by = (bj + 0.5) * B * FS;
       var d = Math.sqrt(Math.pow((bx - cx) / fw, 2) + Math.pow((by - cy) / (fw * 1.2), 2));
       var pick = hash(bi + 5, bj + 3), n = d < 0.42 ? 1 : d < 0.7 ? (pick < 0.6 ? 1 : 2) : d < 1.0 ? (pick < 0.3 ? 2 : pick < 0.75 ? 3 : 6) : (pick < 0.3 ? 3 : 6);   /* n: a cell's side in fine cells; small at the eyes, bigger toward the edge of the head */
       var gbx = (bx - cx) / gapx, gby = (by - cy) / fw;   /* position in grid gaps / face widths from the nose, so the zones below hold at every size */
       var inMag = !ph && gbx > 0.16 && gbx < 0.85 && gby > -0.55 && gby < 0.36;   /* the cheek zone beside the nose: the most big squares, allowed to bleed a little past the nav's pinstripe margin */
       var rb = inMag || (!ph && bx > cx + 0.1 * fw && bx < cx + 0.7 * gapx && d >= 0.3);   /* right of the centreline, close to it: let the bigger squares in, as on the left */
+      var inBox = !ph && gbx > -0.3 && gbx < 0.3 && gby > -0.58 && gby < -0.15;   /* the patch above the eye line, either side of the centreline: a mix of sizes, so no single column of the same squares */
+      if (inBox && n < 3 && pick > 0.6){ var r3 = hash(bi + 31, bj + 7); n = r3 < 0.55 ? 2 : r3 < 0.9 ? 3 : 6; }
       var thr = inMag ? 0.4 + 0.4 * gbx / 0.85 : 0.5 + 0.47 * (bx - cx) / (0.7 * gapx);
       if (rb && n < 3 && pick > thr){   /* thins out with distance, so the band has no edge; and the size steps up gradually (2, then 3, then 6) so big never butts against tiny */
         var t = Math.max(0, Math.min(1, (bx - cx) / (0.85 * gapx))), r2 = hash(bi + 11, bj + 23);
@@ -1739,14 +1780,15 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
         var fi = bi * B + ci * n, fj = bj * B + cj * n, sum = 0, cnt = 0;
         for (var a1 = 0; a1 < n; a1++) for (var b1 = 0; b1 < n; b1++){ var ii = fi + b1, jj = fj + a1; if (ii < cols && jj < rows){ sum += px[(jj * cols + ii) * 4]; cnt++; } }
         if (!cnt) continue;
-        var lum = sum / cnt / 255, x = fi * FS, y = fj * FS, xc = x + size / 2, yc = y + size / 2;
+        var lum = sum / cnt / 255, x = phase0 + fi * FS, y = fj * FS, xc = x + size / 2, yc = y + size / 2;
         var gcx = (xc - cx) / gapx, gcy = (yc - cy) / fw;
         if (!ph && gcx > 0.615 && gcy > -0.85 && gcy < 0.77 && (n < 3 || gcx > 0.9)) continue;   /* the dot nav's own space: no specks out there, and no squares at all past the bleed */
-        var big = rb && n >= 2 && n !== 1;   /* the right side of the head is in shadow in the photo: the bigger squares ignore that, so they match the left */
+        var inBoxC = !ph && gcx > -0.3 && gcx < 0.3 && gcy > -0.58 && gcy < -0.15;
+        var big = (rb || inBoxC) && n >= 2;   /* the right side of the head is in shadow in the photo: the bigger squares ignore that, so they match the left */
         if (big) lum = Math.max(lum, 0.4);
         if (lum < 0.13) continue;                                   /* the dark parts of the face (eyes, brows, nostrils, mouth line, hair) stay empty: that is what reads as a face */
         var dd = Math.sqrt(Math.pow((xc - cx) / fw, 2) + Math.pow((yc - cy) / (fw * (yc > cy ? 0.78 : 1.25)), 2));   /* below the chin the field ends sooner: no stray cells hanging under it */
-        var keep = (0.3 + 0.7 * smooth(0.13, 0.5, lum)) * (1 - smooth(0.85, 1.25, dd)) * smooth(0, 0.05 * Hc, yc) * (big ? Math.max(dmz(xc), (gcx > 0.14 && gcx < 0.9 && gcy > -0.55 && gcy < 0.36 ? 0.7 : 0.55) * (1 - smooth(cx + 0.3 * gapx, cx + 0.9 * gapx, xc))) : dmz(xc));
+        var keep = (0.3 + 0.7 * smooth(0.13, 0.5, lum)) * (1 - smooth(0.85, 1.25, dd)) * smooth(0, 0.05 * Hc, yc) * (big ? Math.max(dmz(xc), (inBoxC ? 0.8 : gcx > 0.14 && gcx < 0.9 && gcy > -0.55 && gcy < 0.36 ? 0.7 : 0.55) * (1 - smooth(cx + 0.3 * gapx, cx + 0.9 * gapx, xc))) : dmz(xc));
         var hh = hash(fi * 3 + 1, fj * 7 + 2);
         if (hh >= keep * V.keep * (n === 1 ? 1.15 : 1)) continue;
         var w = clear(xc, yc); if (w < 0.04) continue;
@@ -1754,7 +1796,12 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
         var al = (0.35 + 0.4 * hash(fi + 31, fj + 17)) * w * (V.al || 1);
         if (hash(fi + 77, fj + 19) < (V.br === undefined ? 0.1 : V.br)){ g = Math.min(CAP, g + 45); al = Math.min(0.9, al * 1.4 + 0.12) * w; }   /* a few cells catch the light, still well under the copy */
         ctx.fillStyle = 'rgba(' + g.toFixed(0) + ',' + g.toFixed(0) + ',' + (g - 6).toFixed(0) + ',' + al.toFixed(2) + ')';
-        var sq = Math.max(2, Math.round(m)), sx = Math.round(xc - m / 2), sy = Math.round(yc - m / 2);
+        /* In device pixels, and never on a pinstripe: the 1px line covers the columns floor(edge-.5)..floor(edge+.5) at both edges of the cell, so the square lives strictly between them. */
+        var Lp = x * dpr, Rp = (x + size) * dpr, lo = Math.floor(Lp + 0.5) + 1, hi = Math.floor(Rp - 0.5) - 1, avail = hi - lo + 1;
+        if (avail < 1) continue;
+        var wpx = Math.min(avail, Math.max(avail >= 2 ? 2 : 1, Math.round(m * dpr))), spx = Math.round((xc - m / 2) * dpr);
+        spx = Math.max(lo, Math.min(hi - wpx + 1, spx));
+        var sq = wpx / dpr, sx = spx / dpr, sy = Math.round((yc - m / 2) * dpr) / dpr;
         if (ROUND){ ctx.beginPath(); ctx.arc(sx + sq / 2, sy + sq / 2, sq / 2, 0, 6.2832); ctx.fill(); }   /* ?round: the same cells, drawn as dots */
         else ctx.fillRect(sx, sy, sq, sq);
       }
