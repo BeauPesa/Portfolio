@@ -1684,7 +1684,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   /* desktop / laptop alternative (add ?field to the address to see it): the portrait as a pixel field.
      One grid of square cells that get smaller and denser toward the eyes and bigger and sparser toward the edge of the head, brightness taken from the photo,
      capped well below the copy's value, and none of it within 20% of the copy */
-  var FIELD = !/[?&]field=off/.test(location.search), VARI = (location.search.match(/[?&]field=([a-z0-9]+)/) || [0, 'air2'])[1];   /* ?field=off brings the old sharp portrait back; ?field=bold etc. show the alternates */
+  var ROUND = /[?&]round\b/.test(location.search), FIELD = !/[?&]field=off/.test(location.search), VARI = (location.search.match(/[?&]field=([a-z0-9]+)/) || [0, 'air2'])[1];   /* ?field=off brings the old sharp portrait back; ?field=bold etc. show the alternates */
   /* the default is air2: fine halftone dots, lots of air between them, so the portrait reads as a watermark under the copy. Alternates: a = base, bold / bolder = fewer & bigger, airy, half, air1, air3 */
   var VARS = { a:{fs:5, gap:[0.7,0.25], keep:1}, bold:{fs:7, gap:[0.7,0.25], keep:0.85}, bolder:{fs:10, gap:[0.7,0.25], keep:0.8}, airy:{fs:5, gap:[0.42,0.2], keep:1}, half:{fs:5, gap:[0.7,0.25], keep:0.5},
     air1:{fs:5, gap:[0.38,0.16], keep:1, al:0.8, br:0.05}, air2:{fs:5, gap:[0.3,0.12], keep:1, al:0.95, br:0.04}, air3:{fs:6, gap:[0.4,0.18], keep:0.85, al:0.62, br:0.04} };
@@ -1727,15 +1727,27 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
       var bx = (bi + 0.5) * B * FS, by = (bj + 0.5) * B * FS;
       var d = Math.sqrt(Math.pow((bx - cx) / fw, 2) + Math.pow((by - cy) / (fw * 1.2), 2));
       var pick = hash(bi + 5, bj + 3), n = d < 0.42 ? 1 : d < 0.7 ? (pick < 0.6 ? 1 : 2) : d < 1.0 ? (pick < 0.3 ? 2 : pick < 0.75 ? 3 : 6) : (pick < 0.3 ? 3 : 6);   /* n: a cell's side in fine cells; small at the eyes, bigger toward the edge of the head */
+      var gbx = (bx - cx) / gapx, gby = (by - cy) / fw;   /* position in grid gaps / face widths from the nose, so the zones below hold at every size */
+      var inMag = !ph && gbx > 0.16 && gbx < 0.85 && gby > -0.55 && gby < 0.36;   /* the cheek zone beside the nose: the most big squares, allowed to bleed a little past the nav's pinstripe margin */
+      var rb = inMag || (!ph && bx > cx + 0.1 * fw && bx < cx + 0.7 * gapx && d >= 0.3);   /* right of the centreline, close to it: let the bigger squares in, as on the left */
+      var thr = inMag ? 0.4 + 0.4 * gbx / 0.85 : 0.5 + 0.47 * (bx - cx) / (0.7 * gapx);
+      if (rb && n < 3 && pick > thr){   /* thins out with distance, so the band has no edge; and the size steps up gradually (2, then 3, then 6) so big never butts against tiny */
+        var t = Math.max(0, Math.min(1, (bx - cx) / (0.85 * gapx))), r2 = hash(bi + 11, bj + 23);
+        n = r2 < 0.55 - 0.4 * t ? 2 : r2 < 0.93 - 0.1 * t ? 3 : 6;
+      }
       var per = B / n, size = n * FS;
       for (var cj = 0; cj < per; cj++) for (var ci = 0; ci < per; ci++){
         var fi = bi * B + ci * n, fj = bj * B + cj * n, sum = 0, cnt = 0;
         for (var a1 = 0; a1 < n; a1++) for (var b1 = 0; b1 < n; b1++){ var ii = fi + b1, jj = fj + a1; if (ii < cols && jj < rows){ sum += px[(jj * cols + ii) * 4]; cnt++; } }
         if (!cnt) continue;
         var lum = sum / cnt / 255, x = fi * FS, y = fj * FS, xc = x + size / 2, yc = y + size / 2;
+        var gcx = (xc - cx) / gapx, gcy = (yc - cy) / fw;
+        if (!ph && gcx > 0.615 && gcy > -0.85 && gcy < 0.77 && (n < 3 || gcx > 0.9)) continue;   /* the dot nav's own space: no specks out there, and no squares at all past the bleed */
+        var big = rb && n >= 2 && n !== 1;   /* the right side of the head is in shadow in the photo: the bigger squares ignore that, so they match the left */
+        if (big) lum = Math.max(lum, 0.4);
         if (lum < 0.13) continue;                                   /* the dark parts of the face (eyes, brows, nostrils, mouth line, hair) stay empty: that is what reads as a face */
         var dd = Math.sqrt(Math.pow((xc - cx) / fw, 2) + Math.pow((yc - cy) / (fw * (yc > cy ? 0.78 : 1.25)), 2));   /* below the chin the field ends sooner: no stray cells hanging under it */
-        var keep = (0.3 + 0.7 * smooth(0.13, 0.5, lum)) * (1 - smooth(0.85, 1.25, dd)) * smooth(0, 0.05 * Hc, yc) * dmz(xc);
+        var keep = (0.3 + 0.7 * smooth(0.13, 0.5, lum)) * (1 - smooth(0.85, 1.25, dd)) * smooth(0, 0.05 * Hc, yc) * (big ? Math.max(dmz(xc), (gcx > 0.14 && gcx < 0.9 && gcy > -0.55 && gcy < 0.36 ? 0.7 : 0.55) * (1 - smooth(cx + 0.3 * gapx, cx + 0.9 * gapx, xc))) : dmz(xc));
         var hh = hash(fi * 3 + 1, fj * 7 + 2);
         if (hh >= keep * V.keep * (n === 1 ? 1.15 : 1)) continue;
         var w = clear(xc, yc); if (w < 0.04) continue;
@@ -1743,7 +1755,9 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
         var al = (0.35 + 0.4 * hash(fi + 31, fj + 17)) * w * (V.al || 1);
         if (hash(fi + 77, fj + 19) < (V.br === undefined ? 0.1 : V.br)){ g = Math.min(CAP, g + 45); al = Math.min(0.9, al * 1.4 + 0.12) * w; }   /* a few cells catch the light, still well under the copy */
         ctx.fillStyle = 'rgba(' + g.toFixed(0) + ',' + g.toFixed(0) + ',' + (g - 6).toFixed(0) + ',' + al.toFixed(2) + ')';
-        ctx.fillRect(Math.round(xc - m / 2), Math.round(yc - m / 2), Math.max(2, Math.round(m)), Math.max(2, Math.round(m)));
+        var sq = Math.max(2, Math.round(m)), sx = Math.round(xc - m / 2), sy = Math.round(yc - m / 2);
+        if (ROUND){ ctx.beginPath(); ctx.arc(sx + sq / 2, sy + sq / 2, sq / 2, 0, 6.2832); ctx.fill(); }   /* ?round: the same cells, drawn as dots */
+        else ctx.fillRect(sx, sy, sq, sq);
       }
     }
     ctx.restore();
