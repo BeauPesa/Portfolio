@@ -275,7 +275,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   #intro > .hero-portrait.is-field{ top:0; left:calc(var(--grid-inset) + 3 * var(--grid-gap)); right:0; width:auto; height:100%; -webkit-mask-image:none; mask-image:none; }
   #intro > .hero-portrait.is-field .hero-portrait-in{ -webkit-mask-image:none; mask-image:none; }
   @media (prefers-reduced-motion: reduce){ #intro > .hero-portrait{ transition:none; } }
-  #intro .hero-portrait-in{ width:100%; height:100%; }
+  #intro .hero-portrait-in{ width:100%; height:100%; position:relative; }
   #intro .hero-portrait canvas{ display:block; width:100%; height:100%; }
   #intro h1{ font-size:clamp(3.4rem, 7.2vw, 6.6rem); line-height:1.02; margin:0 0 calc(1rem + 8px); }
   #intro .hero-sub{ font-size:clamp(1.15rem, 1.7vw, 1.5rem); line-height:1.3; max-width:none; margin:0; color:var(--accent-personal); }
@@ -1721,6 +1721,28 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   /* the default is air2: fine halftone dots, lots of air between them, so the portrait reads as a watermark under the copy. Alternates: a = base, bold / bolder = fewer & bigger, airy, half, air1, air3 */
   var VARS = { a:{fs:5, gap:[0.7,0.25], keep:1}, bold:{fs:7, gap:[0.7,0.25], keep:0.85}, bolder:{fs:10, gap:[0.7,0.25], keep:0.8}, airy:{fs:5, gap:[0.42,0.2], keep:1}, half:{fs:5, gap:[0.7,0.25], keep:0.5},
     air1:{fs:5, gap:[0.38,0.16], keep:1, al:0.8, br:0.05}, air2:{fs:5, gap:[0.3,0.12], keep:1, al:0.95, br:0.04}, air3:{fs:6, gap:[0.4,0.18], keep:0.85, al:0.62, br:0.04} };
+  /* phone: a few of the squares twinkle like stars (a second, transparent canvas on top; nothing moves under reduced-motion) */
+  var SPARKS = [], spCv = null, spRaf = 0;
+  function sparkle(Wc, Hc, dpr){
+    cancelAnimationFrame(spRaf);
+    if (!spCv){ spCv = document.createElement('canvas'); spCv.id = 'hero-sp'; spCv.setAttribute('aria-hidden', 'true'); spCv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none'; cv.parentNode.appendChild(spCv); }
+    spCv.width = Math.round(Wc * dpr); spCv.height = Math.round(Hc * dpr);
+    var sc = spCv.getContext('2d'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, list = SPARKS.slice();
+    function frame(t){
+      sc.setTransform(1, 0, 0, 1, 0, 0); sc.clearRect(0, 0, spCv.width, spCv.height); sc.scale(dpr, dpr);
+      for (var i = 0; i < list.length; i++){
+        var q = list[i], ph0 = (i * 2.399) % 6.283, sp = 0.35 + (i % 5) * 0.11;
+        var v = still ? 0.55 : Math.pow(Math.max(0, Math.sin(t / 1000 * sp * 6.283 + ph0)), 6);   /* mostly dark, a short bright glint */
+        if (v < 0.04) continue;
+        sc.fillStyle = 'rgba(255,255,244,' + Math.min(1, 1.15 * v).toFixed(2) + ')';
+        var g = q[2] * (1 + 0.5 * v), cxq = q[0] + q[2] / 2, cyq = q[1] + q[2] / 2, arm = q[2] * (1 + 1.6 * v);
+        sc.fillRect(cxq - g / 2, cyq - g / 2, g, g);
+        sc.fillRect(cxq - arm, cyq - 0.5, arm * 2, 1); sc.fillRect(cxq - 0.5, cyq - arm, 1, arm * 2);   /* the four-point glint of a star */
+      }
+      if (!still) spRaf = requestAnimationFrame(frame);
+    }
+    spRaf = requestAnimationFrame(frame);
+  }
   function drawMosaic(W, H, dpr){
     var V = VARS[VARI] || VARS.a, Wc = W / dpr, Hc = H / dpr, FS = V.fs, CAP = window.innerWidth <= 720 ? 242 : 190;   /* phone: white dots (the copy's own value), kept faint by the box opacity */
     /* the face, a little smaller and pushed to the right, so all of it sits in the clear space beside the copy */
@@ -1729,7 +1751,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     var crc = cv.getBoundingClientRect(), vw = window.innerWidth, ph = vw <= 720, tp = !ph && vw < 1000 && window.matchMedia('(orientation: portrait)').matches, inset = 0.04 * vw, gapx = (vw - 2 * inset) / (ph ? 4 : 6);
     var p6 = inset + (ph ? 2.55 : 5) * gapx - crc.left;   /* the nose bridge sits on the second-to-last pinstripe and the right side of the head runs out to the last one (phone: the same two of its five) */
     var fw = gapx * (ph ? 1.5 : tp ? 1.0 : 1.62), dw = fw * 2.19, dh = dw * img.naturalHeight / img.naturalWidth, cx = p6;   /* the head's size follows the grid, not the box */
-    cy = ph ? (function(){ var h1 = document.querySelector('#intro h1'); return h1 ? h1.getBoundingClientRect().top - crc.top + 34 : 190; })() : tp ? fw * 0.82 + 6 : fw * 1.25 + 8;   /* laptop / desktop: the eyes sit beside the bio, not beside the end of the headline */
+    cy = ph ? (function(){ var h1 = document.querySelector('#intro h1'); return h1 ? h1.getBoundingClientRect().top - crc.top + 74 : 230; })() : tp ? fw * 0.82 + 6 : fw * 1.25 + 8;   /* laptop / desktop: the eyes sit beside the bio, not beside the end of the headline */
     var ox = cx - FX * dw, oy = cy - FY * dh;
     FS = Math.max(4, Math.min(V.fs, gapx * V.fs / 221 * 1.0)); FS = Math.max(FS, 4);
     /* Lock the cells to the pinstripes: a whole number of cells (a multiple of 6, so whole blocks too) fits in each gap, and the lattice
@@ -1755,10 +1777,11 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
         for (var k = 0; k < cl.length; k++){ var t = cl[k]; if (t.width > 1 && t.height > 1) rects.push([t.left - cr.left, t.top - cr.top, t.right - cr.left, t.bottom - cr.top]); }
       }
     });
-    var margin = ph ? 1 : Math.max(28, Math.min(95, vw * 0.066));
-    function clear(x, y){ var m = 1e9; for (var q = 0; q < rects.length; q++){ var r = rects[q], ddx = Math.max(r[0] - x, 0, x - r[2]), ddy = Math.max(r[1] - y, 0, y - r[3]); m = Math.min(m, Math.sqrt(ddx * ddx + ddy * ddy)); } var c = smooth(0, margin, m); return ph ? 1 : tp ? 0.3 + 0.7 * c : c; }   /* phone: there is no clear band, so the face stays faintly behind the headline instead of being erased by it */
+    var margin = ph ? 20 : Math.max(28, Math.min(95, vw * 0.066));
+    function clear(x, y){ var m = 1e9; for (var q = 0; q < rects.length; q++){ var r = rects[q], ddx = Math.max(r[0] - x, 0, x - r[2]), ddy = Math.max(r[1] - y, 0, y - r[3]); m = Math.min(m, Math.sqrt(ddx * ddx + ddy * ddy)); } var c = smooth(0, margin, m); return ph ? smooth(74, 104, y) : tp ? 0.3 + 0.7 * c : c; }   /* phone: nothing in the strip under the top nav */   /* phone: there is no clear band, so the face stays faintly behind the headline instead of being erased by it */
     var dmzX = inset + 5.5 * gapx - crc.left;   /* the DMZ: halfway between pinstripes 6 and 7, where the dot nav lives. The face thins out toward it and leaves only a few stragglers beyond */
     function dmz(x){ return ph ? 1 : 1 - 0.93 * smooth(dmzX - 0.55 * gapx, dmzX + 0.05 * gapx, x); }
+    SPARKS.length = 0;
     ctx.save(); ctx.scale(dpr, dpr);
     var B = 6;   /* a block is 6 fine cells; it is cut into 1, 2, 3 or 6 cells a side */
     for (var bj = 0; bj * B < rows; bj++) for (var bi = 0; bi * B < cols; bi++){
@@ -1769,7 +1792,9 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
       var inMag = !ph && gbx > 0.16 && gbx < 0.85 && gby > -0.55 && gby < 0.36;   /* the cheek zone beside the nose: the most big squares, allowed to bleed a little past the nav's pinstripe margin */
       var rb = inMag || (!ph && bx > cx + 0.1 * fw && bx < cx + 0.7 * gapx && d >= 0.3);   /* right of the centreline, close to it: let the bigger squares in, as on the left */
       var inBox = !ph && gbx > -0.3 && gbx < 0.3 && gby > -0.58 && gby < -0.15;   /* the patch above the eye line, either side of the centreline: a mix of sizes, so no single column of the same squares */
-      if (inBox && n < 3 && pick > 0.6){ var r3 = hash(bi + 31, bj + 7); n = r3 < 0.55 ? 2 : r3 < 0.9 ? 3 : 6; }
+      if (inBox && n < 3 && pick > 0.6){ var r3 = hash(bi + 31, bj + 7); n = r3 < 0.6 ? 2 : 3; }   /* never one big square on the forehead: it read as a blemish */
+      if (inBox && n === 6) n = 3;
+      if (ph && n < 3 && pick > 0.5){ var r4 = hash(bi + 17, bj + 9); n = r4 < 0.5 ? 2 : r4 < 0.85 ? 3 : 6; }   /* phone: more size variety through the whole face */
       var thr = inMag ? 0.4 + 0.4 * gbx / 0.85 : 0.5 + 0.47 * (bx - cx) / (0.7 * gapx);
       if (rb && n < 3 && pick > thr){   /* thins out with distance, so the band has no edge; and the size steps up gradually (2, then 3, then 6) so big never butts against tiny */
         var t = Math.max(0, Math.min(1, (bx - cx) / (0.85 * gapx))), r2 = hash(bi + 11, bj + 23);
@@ -1793,6 +1818,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
         if (hh >= keep * V.keep * (n === 1 ? 1.15 : 1)) continue;
         var w = clear(xc, yc); if (w < 0.04) continue;
         var m = size * (V.gap[0] + V.gap[1] * hash(fj + 9, fi + 4)), g = Math.min(CAP, (CAP > 200 ? 170 : 50) + lum * (CAP > 200 ? 90 : 165) * (0.8 + 0.4 * hash(fi + 21, fj + 8)));
+        if (ph) g = Math.min(CAP, g * (0.5 + 0.75 * hash(fi + 5, fj + 6)));   /* phone: a wider spread of greys */
         var al = (0.35 + 0.4 * hash(fi + 31, fj + 17)) * w * (V.al || 1);
         if (hash(fi + 77, fj + 19) < (V.br === undefined ? 0.1 : V.br)){ g = Math.min(CAP, g + 45); al = Math.min(0.9, al * 1.4 + 0.12) * w; }   /* a few cells catch the light, still well under the copy */
         ctx.fillStyle = 'rgba(' + g.toFixed(0) + ',' + g.toFixed(0) + ',' + (g - 6).toFixed(0) + ',' + al.toFixed(2) + ')';
@@ -1804,9 +1830,52 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
         var sq = wpx / dpr, sx = spx / dpr, sy = Math.round((yc - m / 2) * dpr) / dpr;
         if (ROUND){ ctx.beginPath(); ctx.arc(sx + sq / 2, sy + sq / 2, sq / 2, 0, 6.2832); ctx.fill(); }   /* ?round: the same cells, drawn as dots */
         else ctx.fillRect(sx, sy, sq, sq);
+        if (ph && sq >= 2 && hash(fi + 61, fj + 43) < 0.035) SPARKS.push([sx, sy, sq]);
+      }
+    }
+    /* one loose square on the lattice, mixed size and grey, never on a pinstripe */
+    function put(ti, tj, tn, gv, alv){
+      var tper = B / tn;
+      var tfi = ti * B + Math.floor(hash(ti + 3, tj + 29) * tper) * tn, tfj = tj * B + Math.floor(hash(ti + 47, tj + 5) * tper) * tn;
+      var tx = phase0 + tfi * FS, ty = tfj * FS, tsize = tn * FS, txc = tx + tsize / 2, tyc = ty + tsize / 2;
+      var gcx2 = (txc - cx) / gapx, gcy2 = (tyc - cy) / fw;
+      if (!ph && gcx2 > 0.615 && gcy2 > -0.85 && gcy2 < 0.77) return;
+      var tw = clear(txc, tyc); if (tw < 0.04) return;
+      var tm = tsize * (V.gap[0] + V.gap[1] * hash(tfj + 9, tfi + 4)), tg2 = Math.min(CAP, gv);
+      ctx.fillStyle = 'rgba(' + tg2.toFixed(0) + ',' + tg2.toFixed(0) + ',' + (tg2 - 6).toFixed(0) + ',' + Math.min(0.95, alv * tw * (V.al || 1)).toFixed(2) + ')';
+      var tL = tx * dpr, tR = (tx + tsize) * dpr, tlo = Math.floor(tL + 0.5) + 1, thi = Math.floor(tR - 0.5) - 1, tav = thi - tlo + 1;
+      if (tav < 1) return;
+      var twp = Math.min(tav, Math.max(tav >= 2 ? 2 : 1, Math.round(tm * dpr))), tsp = Math.max(tlo, Math.min(thi - twp + 1, Math.round((txc - tm / 2) * dpr)));
+      var ry = Math.round((tyc - tm / 2) * dpr) / dpr; ctx.fillRect(tsp / dpr, ry, twp / dpr, twp / dpr);
+      if (ph && twp >= 2 && hash(tfi + 91, tfj + 33) < 0.16) SPARKS.push([tsp / dpr, ry, twp / dpr]);
+    }
+    /* below the head: the same loose sprinkle that drifts above it (a few squares of mixed size, thinning out), so the field has no hard bottom edge */
+    if (!ph){
+      var y1 = cy + 0.72 * fw;
+      for (var tj = 0; tj * B < rows; tj++) for (var ti = 0; ti * B < cols; ti++){
+        var tbx = phase0 + (ti + 0.5) * B * FS, tby = (tj + 0.5) * B * FS;
+        if (tby < y1) continue;
+        var dxn = Math.abs(tbx - cx) / fw, dyn = (tby - y1) / fw;
+        var tp = 0.3 * (1 - smooth(0.9, 1.5, dxn)) * (1 - smooth(0, 1.0, dyn)) * (1 - smooth(0.82 * Hc, Hc, tby));
+        if (hash(ti + 101, tj + 57) >= tp) continue;
+        var tr = hash(ti + 13, tj + 71);
+        put(ti, tj, tr < 0.5 ? 1 : tr < 0.85 ? 2 : 3, 80 + hash(ti * 7 + 2, tj * 5 + 3) * 90, 0.35 + 0.4 * hash(ti * 3 + 5, tj * 11 + 1));
+      }
+    }
+    /* phone: there's no nav on the right, so the field drifts out past the face and off the edge, in a wider range of sizes and greys */
+    if (ph){
+      for (var pj = 0; pj * B < rows; pj++) for (var pi = 0; pi * B < cols; pi++){
+        var pbx = phase0 + (pi + 0.5) * B * FS, pby = (pj + 0.5) * B * FS;
+        var pdx = (pbx - cx) / fw, pdy = Math.abs(pby - cy) / (fw * 1.35);
+        if (pdx < 0.15) continue;
+        var pp = 0.5 * smooth(0.1, 0.7, pdx) * (1 - smooth(1.0, 2.1, pdy)) * (1 - 0.2 * smooth(1.0, 1.7, pdx));   /* wider, softer: it diffuses to the right and out toward the corners */
+        if (hash(pi + 211, pj + 83) >= pp) continue;
+        var pr = hash(pi + 23, pj + 61);
+        put(pi, pj, pr < 0.38 ? 1 : pr < 0.7 ? 2 : pr < 0.92 ? 3 : 6, 70 + hash(pi * 5 + 9, pj * 3 + 7) * 172, 0.3 + 0.55 * hash(pi * 9 + 4, pj * 13 + 2));
       }
     }
     ctx.restore();
+    if (ph) sparkle(Wc, Hc, dpr);
   }
 
   function draw(){
@@ -1815,7 +1884,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     if (!W || !H) return;
     cv.width = W; cv.height = H;
     var w = window.innerWidth;
-    if (FIELD) { box.style.opacity = w <= 720 ? '0.2' : '1';   /* phone: almost invisible, 10-15% at its brightest, so it can run straight through the copy */
+    if (FIELD) { box.style.opacity = w <= 720 ? '0.42' : '1';   /* phone: almost invisible, 10-15% at its brightest, so it can run straight through the copy */
       drawMosaic(W, H, dpr); } else if (w >= 1200) drawFull(W, H, dpr, false); else if (w > 720) { if (w < 1000 && window.matchMedia('(orientation: portrait)').matches) drawField(W, H, dpr); else drawFull(W, H, dpr, true); } else drawPhone(W, H, dpr);
     box.classList.add('is-ready');
   }
