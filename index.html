@@ -280,12 +280,12 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   #intro .hero-steps ol{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, calc(1.5 * var(--grid-gap))); }   /* tablet: 1.5 gaps each, so a pinstripe, a midpoint, a pinstripe */
   #intro .hero-steps li, #intro .hero-steps li:first-child{ padding:0 1.1rem 0 0; border-left:0; }   /* no rules between the steps: the grid is the rule */
   /* the step numbers keep the case badges' "No. ---" + Playfair numeral, inverted: no disc, just lime type */
-  #intro .step-num.badge-link{ width:auto; height:auto; border-radius:0; background:none; box-shadow:none; border:0; color:var(--accent-personal); justify-content:flex-start; font-size:2.2rem; line-height:1; margin-bottom:0.55rem; padding-bottom:0.3em; margin-left:3px; pointer-events:none; }   /* the 3px cancels the badge's own -3px nudge on "No.", so it lines up with the text edge */
+  #intro .step-num.badge-link{ width:auto; height:auto; border-radius:0; background:none; box-shadow:none; border:0; color:var(--accent-personal); justify-content:flex-start; font-size:1.5rem; line-height:1; margin-bottom:0.55rem; padding-bottom:0.3em; margin-left:3px; pointer-events:none; }   /* the 3px cancels the badge's own -3px nudge on "No.", so it lines up with the text edge */
   /* Hover: the full case-badge state (ink disc, lime numerals, soft ring) blooms up behind the numeral.
      Drawn as a pseudo-element so the resting layout never shifts. Hover-capable pointers only. */
   #intro .step-num.badge-link{ isolation:isolate; }
   #intro .step-num .badge-inner{ position:relative; }
-  #intro .step-num .badge-inner::before{ content:""; position:absolute; z-index:-1; left:50%; top:44%; width:2.1em; height:2.1em; box-sizing:border-box; border-radius:50%; background:var(--badge-text); border:4px solid var(--badge-color-30); box-shadow:0 8px 20px rgba(0,0,0,0.35); opacity:0; transform:translate(-50%,-50%) scale(.55); transition:opacity .25s var(--ease), transform .25s var(--ease); pointer-events:none; }
+  #intro .step-num .badge-inner::before{ content:""; position:absolute; z-index:-1; left:50%; top:38%; width:2.1em; height:2.1em; box-sizing:border-box; border-radius:50%; background:var(--badge-text); border:4px solid var(--badge-color-30); box-shadow:0 8px 20px rgba(0,0,0,0.35); opacity:0; transform:translate(-50%,-50%) scale(.55); transition:opacity .25s var(--ease), transform .25s var(--ease); pointer-events:none; }
   @media (hover:hover){
     #intro .hero-steps li:hover .step-num .badge-inner::before{ opacity:1; transform:translate(-50%,-50%) scale(1.08); }
   }
@@ -300,7 +300,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     #intro .hero-steps{ width:calc(4 * var(--grid-gap)); }   /* more vertical, less horizontal: one step per row, ending on a pinstripe */
     #intro .hero-steps ol{ grid-template-columns:1fr; gap:1.2rem; }
     #intro .hero-steps li, #intro .hero-steps li:first-child{ display:grid; grid-template-columns:4.2rem 1fr; padding:0; }
-    #intro .step-num.badge-link{ grid-row:1 / span 2; margin-bottom:0; font-size:1.8rem; }
+    #intro .step-num.badge-link{ grid-row:1 / span 2; margin-bottom:0; font-size:1.5rem; }
     #intro .step-h{ margin:0.1rem 0 0.3rem; }
     #intro .step-p{ max-width:none; }
   }
@@ -801,6 +801,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   @media (max-width: 720px){
     :root{ --thread-w: calc(2 * var(--mobile-grid-gap)); --frame-top: calc(1.8rem + 25px); --frame-bottom: calc(1.8rem + 26px + env(safe-area-inset-bottom, 0px)); --card-h: calc(100vh - var(--frame-top) - var(--frame-bottom)); }
     @supports (height: 100svh){ :root{ --card-h: calc(100svh - var(--frame-top) - var(--frame-bottom)); } }
+    @supports (height: 100dvh){ :root{ --card-h: calc(100dvh - var(--frame-top) - var(--frame-bottom)); } }   /* follows the browser bar as it collapses, so no empty strip opens under the dock */
     /* Each card is as tall as the case study's frame (the screen minus the room for the nav above and the dots below),
        so the handoff changes nothing but the page. The button stays at the card's bottom edge: it leaves the flow and a
        strip is reserved for it, so extra height opens up between the text and the button and nothing else moves. */
@@ -989,11 +990,11 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     #intro .hero-steps li, #intro .hero-steps li:first-child{
       display:grid; grid-template-columns:3.6rem 1fr; padding:0; border-left:0;
     }
-    #intro .step-num.badge-link{ grid-row:1 / span 2; margin-bottom:0; font-size:1.6rem; }
+    #intro .step-num.badge-link{ grid-row:1 / span 2; margin-bottom:0; font-size:1.5rem; }
     #intro .step-h{ margin:0.1rem 0 0.35rem; font-size:1.45rem; }
     #intro .step-p{ display:none; }   /* the curt version stays curt: it has to fit above the nav */
     #intro .hero-steps li, #intro .hero-steps li:first-child{ grid-template-columns:3rem 1fr; align-items:baseline; }
-    #intro .step-num.badge-link{ grid-row:auto; margin-bottom:0; padding-bottom:0.25em; font-size:1.35rem; }
+    #intro .step-num.badge-link{ grid-row:auto; margin-bottom:0; padding-bottom:0.25em; font-size:1.5rem; }
     #intro .step-h{ margin:0; font-weight:600; }
   }
 </style>
@@ -1091,7 +1092,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   <div>
     <h1>I&rsquo;m Beau<br><span class="amp">&amp;</span> I solve problems</h1>
     <p class="hero-sub">Design is how</p>
-    <p class="hero-bio">I&rsquo;ve spent a decade solving friction wherever it shows up &mdash; retail checkout lines, enterprise dashboards, warehouse floors, even a polluted creek in S&atilde;o Paulo. Different problem, same process.</p>
+    <p class="hero-bio">I&rsquo;ve spent a decade solving friction wherever it shows up &mdash; retail checkout lines, enterprise dashboards, warehouse floors, even a polluted creek in S&atilde;o Paulo. Different problem, same <span class="plus">process</span>.</p>
     <div class="hero-steps">
       <div class="thread"><svg viewBox="0 0 90 6" width="90" height="6" aria-hidden="true"><line x1="3" y1="3" x2="87" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="12,4,4,4,4,4,4,4,4,4,12,4,12,4,4"/></svg></div>
       <ol>
