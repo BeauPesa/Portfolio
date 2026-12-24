@@ -801,7 +801,6 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   @media (max-width: 720px){
     :root{ --thread-w: calc(2 * var(--mobile-grid-gap)); --frame-top: calc(1.8rem + 25px); --frame-bottom: calc(1.8rem + 26px + env(safe-area-inset-bottom, 0px)); --card-h: calc(100vh - var(--frame-top) - var(--frame-bottom)); }
     @supports (height: 100svh){ :root{ --card-h: calc(100svh - var(--frame-top) - var(--frame-bottom)); } }
-    @supports (height: 100dvh){ :root{ --card-h: calc(100dvh - var(--frame-top) - var(--frame-bottom)); } }   /* follows the browser bar as it collapses, so no empty strip opens under the dock */
     /* Each card is as tall as the case study's frame (the screen minus the room for the nav above and the dots below),
        so the handoff changes nothing but the page. The button stays at the card's bottom edge: it leaves the flow and a
        strip is reserved for it, so extra height opens up between the text and the button and nothing else moves. */
@@ -1811,6 +1810,27 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   setTimeout(all, 1700);
   window.addEventListener('load', function(){ setTimeout(all, 1700); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(all, 1700); });
+})();
+</script>
+<script>
+/* Diagnostic, only with ?vp on the URL: a small readout of what this phone reports for the viewport, live. Nothing loads without it. */
+(function(){
+  if (!/[?&]vp\b/.test(location.search)) return;
+  var box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:6px;top:46%;z-index:99999;background:rgba(0,0,0,.82);color:#9f9;font:10px/1.35 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6px;pointer-events:none;white-space:pre;max-width:60vw';
+  document.body.appendChild(box);
+  function probe(u){ var d = document.createElement('div'); d.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;visibility:hidden;height:100' + u; document.body.appendChild(d); return d; }
+  var ps = probe('svh'), pd = probe('dvh'), pl = probe('lvh'), nav = document.getElementById('icon-nav');
+  function show(){
+    var vv = window.visualViewport || {}, cs = document.querySelectorAll('.case > .case-card'), cur = null;
+    for (var i = 0; i < cs.length; i++){ var b = cs[i].getBoundingClientRect(); if (b.bottom > 0 && b.top < innerHeight * 0.6){ cur = b; break; } }
+    var nb = nav ? nav.getBoundingClientRect() : null, r = function(n){ return Math.round(n); };
+    box.textContent = 'inner ' + innerHeight + '  clientH ' + document.documentElement.clientHeight + '\nvisual ' + r(vv.height || 0) + ' off ' + r(vv.offsetTop || 0) + '\nsvh ' + ps.offsetHeight + ' dvh ' + pd.offsetHeight + ' lvh ' + pl.offsetHeight + '\nscrollY ' + r(scrollY) + '\ncard ' + (cur ? r(cur.top) + '..' + r(cur.bottom) : '-') + '\nnav ' + (nb ? r(nb.top) + '..' + r(nb.bottom) : '-');
+  }
+  var q = 0; function go(){ cancelAnimationFrame(q); q = requestAnimationFrame(show); }
+  ['scroll', 'resize'].forEach(function(e){ window.addEventListener(e, go, {passive:true}); });
+  if (window.visualViewport){ window.visualViewport.addEventListener('resize', go); window.visualViewport.addEventListener('scroll', go); }
+  setInterval(show, 400); show();
 })();
 </script>
 </body>
