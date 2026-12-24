@@ -1335,7 +1335,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
 
   function setActive(id){
     var sec = document.getElementById(id), th = sec && sec.querySelector('.thread'), bd = sec && sec.querySelector('.badge-link');   // tooltips take the colour of the case in view
-    var tip = (sec && sec.getAttribute('data-tip-accent') === 'badge' && bd) ? bd.style.getPropertyValue('--badge-color').trim() : (th ? getComputedStyle(th).color : '#ADD944');
+    var tip = (sec && sec.getAttribute('data-tip-accent') === 'badge' && bd) ? bd.style.getPropertyValue('--badge-color').trim() : (th && id !== 'intro' ? getComputedStyle(th).color : '#ADD944');   // (the hero's break is now the pinstripe grey, so the hero names lime itself)
     document.documentElement.style.setProperty('--tip-accent', tip);
     var color = sectionColors[id];
     var fillColor = lighten(color, 0.08);
@@ -1781,8 +1781,8 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
 <script src="site.js?v=1.7.9"></script>
 <script>
 /* Hero only: drop the left nav so its top edge sits on the cap-top of the "I" in "I'm Beau".
-   Measured from the font's real metrics, so it holds at every width. Eases back to the normal
-   40px as soon as the page scrolls, so the other sections and the badge docking are untouched. */
+   Measured from the font's real metrics, so it holds at every width. Once placed it stays put
+   while you scroll. */
 (function(){
   var nav = document.getElementById('icon-nav'), h1 = document.querySelector('#intro h1');
   if (!nav || !h1) return;
@@ -1796,15 +1796,15 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     var asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
     var baseline = h1.getBoundingClientRect().top + window.scrollY + (lh - (asc + desc)) / 2 + asc;
     target = Math.round(baseline - m.actualBoundingBoxAscent);
+    try { localStorage.setItem('navTop', target); } catch (e) {}   // every other page reads this, so the nav never moves between pages
   }
   function apply(){
     if (!settled) return;
     if (target == null) { nav.style.top = ''; return; }
-    nav.style.top = (window.scrollY < 8 ? target : 40) + 'px';
+    nav.style.top = target + 'px';   // stays put while you scroll
   }
   var settled = false;
   function all(){ settled = true; measure(); apply(); }
-  window.addEventListener('scroll', apply, {passive:true});
   window.addEventListener('resize', function(){ if (settled) all(); });
   /* The hero text slides up during its entrance, so measure once that has settled (nav glides down to meet it). */
   setTimeout(all, 1700);

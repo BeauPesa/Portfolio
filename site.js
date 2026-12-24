@@ -38,6 +38,12 @@
   }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isPhone = window.matchMedia('(max-width: 720px)');
+  // The left nav sits at one height on every page (desktop and tablet): the homepage works out where the cap-top of the hero's
+  // "I" falls and keeps it, and every other page reads the same number, so the rail never jumps between pages.
+  try {
+    var navTop = parseFloat(localStorage.getItem('navTop')), navEl = document.getElementById('icon-nav');
+    if (navEl && navTop > 0 && window.innerWidth > 720) navEl.style.top = navTop + 'px';
+  } catch (e) {}
   // The phone card height, read from CSS (--card-h: the small viewport height less the room for the dots and the nav),
   // so it holds steady while a phone's address bar slides in and out during a scroll (reading the window's height
   // instead made the cards resize mid-scroll, which showed as a card stopping and then jumping into place).
