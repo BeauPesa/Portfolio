@@ -7,7 +7,7 @@
 <title>Style guide — Beau Pesa</title>
 <link rel="stylesheet" href="fonts.css?v=1.7.4">
 <style>
-  /* A reference page, not part of the site's navigation. Every value here was read from the live site (v1.7.3) at
+  /* A reference page, not part of the site's navigation. Every value here was read from the live site (v1.7.9, 24 Dec 2026) at
      three widths: desktop 1440, tablet 950, phone 390 (iPhone 13). */
   :root{
     --ink:#101114; --paper:#F2F1EC; --text:#1B1C1E; --muted:#5B5D63; --lime:#ADD944; --line:rgba(16,17,20,0.12);
@@ -41,6 +41,21 @@
   .s-role{ font-family:'Space Grotesk'; font-weight:400; font-size:1rem; color:#001C38; }
   .s-body{ font-family:'IBM Plex Sans'; font-weight:400; font-size:1.02rem; line-height:1.6; max-width:52ch; }
   .s-btn{ font-family:'IBM Plex Sans'; font-weight:600; font-size:0.95rem; }
+
+  /* landing specimens (on ink) */
+  .ink-spec{ background:var(--ink); color:#F2F1EC; border-radius:12px; padding:32px 36px; margin:6px 0 4px; }
+  .ink-spec .hl{ font-family:'Big Shoulders Display'; font-weight:800; font-size:4.6rem; line-height:1.02; letter-spacing:0.01em; margin:0; }
+  .ink-spec .amp{ font-family:'Playfair Display'; font-weight:700; color:var(--lime); }
+  .ink-spec .sub{ font-family:'IBM Plex Sans'; font-size:1.5rem; color:var(--lime); margin:14px 0 10px; }
+  .ink-spec .bio{ font-family:'IBM Plex Sans'; font-size:1.035rem; line-height:1.5; color:#B9B9B3; max-width:52ch; margin:0; }
+  .ink-spec .bio b{ color:var(--lime); font-weight:600; }
+  .ink-spec .steps{ display:flex; gap:44px; margin-top:26px; flex-wrap:wrap; }
+  .ink-spec .st{ font-family:'Big Shoulders Display'; font-weight:800; font-size:1.8rem; line-height:1; }
+  .ink-spec .st i{ font-family:'Playfair Display'; font-style:normal; font-weight:700; color:var(--lime); margin-right:0.28em; font-variant-numeric:lining-nums; }
+  .ink-spec .st .pl{ color:var(--lime); font-family:'IBM Plex Sans'; font-weight:600; }
+  .morse{ display:block; color:rgba(255,255,255,.55); margin:18px 0; }
+  .pf{ display:grid; grid-template-columns:repeat(24,1fr); gap:3px; max-width:420px; }
+  .pf i{ aspect-ratio:1; background:rgba(255,255,255,.0); border-radius:0; }
 
   /* palette */
   .swatches{ display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:14px; }
@@ -107,13 +122,13 @@
     <p class="eyebrow">Beau.1 reference</p>
     <h1>Style guide</h1>
   </div>
-  <p class="version">Read from the live site, v1.7.3<br>Desktop 1440 · Tablet 950 · Phone 390</p>
+  <p class="version">Read from the live site, v1.7.9 · 24 Dec 2026<br>Desktop 1440 · Tablet 950 · Phone 390</p>
 </header>
 
 <!-- ============================== TYPE ============================== -->
 <section>
   <h2>Type</h2>
-  <p class="lede">Three voices plus one exception. Big Shoulders Display shouts the headline, Space Grotesk names things, IBM Plex Sans does the reading. Playfair Display appears only as the numeral in the No. badges.</p>
+  <p class="lede">Three voices plus one exception. Big Shoulders Display shouts the headline, Space Grotesk names things, IBM Plex Sans does the reading. Playfair Display appears only as a numeral or a mark: the No. badges, the landing’s step numerals, and the ampersand.</p>
 
   <div class="spec"><div class="tag">H1 · Page title<small>Big Shoulders Display 800 · lh 0.95 · tracking +0.01em</small></div><div class="s-h1">Not so random.</div></div>
   <div class="spec"><div class="tag">H1 · Case title<small>Big Shoulders Display 800 · lh 0.95</small></div><div class="s-h1b">LiteLoad</div></div>
@@ -123,11 +138,23 @@
   <div class="spec"><div class="tag">Button<small>IBM Plex Sans 600</small></div><div class="s-btn">See the work →</div></div>
   <div class="spec"><div class="tag">Badge<small>"No." Space Grotesk 700 · numeral Playfair Display 700</small></div><div><span class="badge" style="--bc:#001C38; --bc30:rgba(0,28,56,.3)"><span class="in"><span class="no">No.</span><span class="num">1</span></span></span></div></div>
 
+  <h3>Landing, on ink</h3>
+  <div class="ink-spec">
+    <p class="hl">I’m Beau<br><span class="amp">&amp;</span> I solve problems</p>
+    <p class="bio">I’ve spent a decade solving friction wherever it shows up — retail checkout lines, enterprise dashboards, warehouse floors, even a polluted creek in São Paulo. Different problem, same <b>process</b>.</p>
+    <svg class="morse" viewBox="0 0 90 6" width="180" height="6" aria-hidden="true"><line x1="3" y1="3" x2="87" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="12,4,4,4,4,4,4,4,4,4,12,4,12,4,4"/></svg>
+    <div class="steps"><span class="st"><i>1.</i>Show up</span><span class="st"><i>2.</i>Listen <span class="pl">+</span> Learn</span><span class="st"><i>3.</i>Draw a plan</span></div>
+  </div>
+  <p class="note">Headline Big Shoulders Display 800 in paper (<code>#F2F1EC</code>), 600 on phones. The ampersand is Playfair Display 700 in lime. The bio is Plex Sans in <code>#B9B9B3</code>, with the one word “process” in lime 600: it points at the Process section. Step headings are Big Shoulders 800 in sentence case, never all caps. Each numeral is Playfair Display 700 in lime with a period, on the same line as its verb (no badge row), and the “+” is lime. On phones the headline breaks in three lines (“I’m Beau / &amp; I solve / problems”) so the ampersand keeps its size.</p>
+
   <h3>Sizes by screen (px)</h3>
   <table>
     <thead><tr><th>Role</th><th>Desktop 1440</th><th>Tablet 950</th><th>Phone 390</th><th>How it scales</th></tr></thead>
     <tbody>
-      <tr><td>H1 · intro (“I’m Beau.”)</td><td>112</td><td>85.5</td><td>48</td><td>fluid with the column width</td></tr>
+      <tr><td>H1 · intro (“I’m Beau &amp; I solve problems”)</td><td>103.7</td><td>68.4</td><td>41 <span class="flag">weight 600</span></td><td>fluid; phone <code>clamp(2.3rem, 10.5vw, 3.4rem)</code></td></tr>
+      <tr><td>Intro · bio</td><td>16.6</td><td>15.2</td><td>13.4</td><td>line height 1.5; “process” is 600 lime</td></tr>
+      <tr><td>Intro · step heading + numeral</td><td>28.8</td><td>21.6</td><td>23.2</td><td>numeral is the same size as its verb; gap 0.28em</td></tr>
+      <tr><td>Intro · step description</td><td>15.2</td><td>15.2</td><td>hidden</td><td>Plex Sans 400 in <code>#B9B9B3</code></td></tr>
       <tr><td>H1 · page title (About, Résumé…)</td><td>96</td><td>76</td><td>34.5</td><td><code>min(clamp(3rem, 8vw, 6rem), col / 5.2)</code></td></tr>
       <tr><td>H1 · case title (card)</td><td>56</td><td>47.5</td><td>44.5 <span class="flag">LiteLoad set</span></td><td>desktop <code>clamp(2.25rem, 5vw, 3.5rem)</code>; phone 1.4× (long names step down to fit one line)</td></tr>
       <tr><td>H2 · label / eyebrow</td><td>15.2</td><td>15.2</td><td>15.2</td><td>fixed 0.95rem</td></tr>
@@ -202,14 +229,29 @@
   </div></div>
   <p class="note">Desktop: icon nav down the left on pinstripe 1, socials at its foot, section dots on the right. Phones: icon nav in a bottom pill, dots in a top pill, socials at the left middle. Page to page, the lit button and the dots pill animate across.</p>
 
-  <h3>Dashed rule</h3>
-  <div class="demo"><svg viewBox="0 0 320 6" width="320" height="6" style="color:#63AA2A; display:block"><line x1="0" y1="3.5" x2="318" y2="3.5" stroke="currentColor" stroke-width="1" stroke-dasharray="3,2"/></svg><div class="cap" style="text-align:left">Horizontal breaks are the pinstripes’ own dash (1px, 3 on, 2 off) laid on its side, at full colour: the verticals are the hush, the horizontals mark a break. Case cards frame the title and role with a pair, in the case’s rule colour.</div></div>
+  <h3>Step numerals</h3>
+  <div class="demo dark"><div class="row">
+    <figure><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:1.8rem;line-height:1;color:#F2F1EC"><i style="font-family:'Playfair Display';font-style:normal;font-weight:700;color:var(--lime);margin-right:.28em;font-variant-numeric:lining-nums">1.</i>Show up</span><div class="cap">Landing step</div></figure>
+    <figure><span style="font-family:'Big Shoulders Display';font-weight:800;font-size:1.8rem;line-height:1;color:#F2F1EC"><i style="font-family:'Playfair Display';font-style:normal;font-weight:700;color:var(--lime);margin-right:.28em;font-variant-numeric:lining-nums">2.</i>Listen <span style="color:var(--lime);font-family:'IBM Plex Sans';font-weight:600">+</span> Learn</span><div class="cap">A lime plus joins a pair</div></figure>
+  </div></div>
+  <p class="note">The landing’s three steps carry a Playfair numeral in lime instead of a badge: the numeral shares the heading’s line, so it adds no row. Badges stay on the case cards. Lining figures only.</p>
+
+  <h3>Portrait field</h3>
+  <div class="demo dark"><div class="row" style="align-items:flex-start;gap:36px">
+    <div class="pf" id="pf-demo" aria-hidden="true"></div>
+    <div class="note" style="max-width:46ch;color:#9a9a96">The landing portrait is a field of squares on a lattice, not a photo. Cells come in 1, 2, 3 and 6-cell sizes, with a range of greys. The sample here is a schematic of the idea, not the real portrait.</div>
+  </div></div>
+  <script>(function(){var g=document.getElementById('pf-demo');if(!g)return;var h=function(a,b){var x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x)};var html='';for(var j=0;j<10;j++)for(var i=0;i<24;i++){var cx=i-12,cy=j-5,d=Math.sqrt(cx*cx/90+cy*cy/20);var on=h(i,j)<Math.max(0,0.85-d*0.9);var sz=d<0.45?0.28:d<0.8?0.38:0.5;html+='<i style="'+(on?'background:rgba(255,255,255,'+(0.25+0.5*h(j,i))+');transform:scale('+(sz+0.3*h(i+3,j))+')':'')+'"></i>'}g.innerHTML=html})();</script>
+  <p class="note">Rules the lattice follows: a multiple of 6 cells fits between every pair of pinstripes, and cell and block edges land on the pinstripe centres, so no square covers a pinstripe (tested at every width from 375 to 1920). Phone: 42% opacity, nothing under the top nav, drifts off the right edge, wider range of greys. A single faint glint, one square at a time every 6 to 14 seconds, phone only and not under reduced motion.</p>
+
+  <h3>Morse break (dashed rule)</h3>
+  <div class="demo"><svg viewBox="0 0 320 6" width="320" height="6" style="color:#63AA2A; display:block"><line x1="0" y1="3.5" x2="318" y2="3.5" stroke="currentColor" stroke-width="1" stroke-dasharray="3,2"/></svg><div class="cap" style="text-align:left">Horizontal breaks are the pinstripes’ own dash (1px, 3 on, 2 off) laid on its side, at full colour: the verticals are the hush, the horizontals mark a break. Case cards frame the title and role with a pair, in the case’s rule colour. The landing’s break uses the same stroke in Morse spacing, in the pinstripe’s white. A break always sits exactly halfway between the two sections it divides (equal air above and below, measured), and on phones the hero is three sections (who and what / why / how) with a break between each.</div></div>
 </section>
 
 <!-- ============================== GRID & MOTION ============================== -->
 <section>
   <h2>Grid, spacing &amp; motion</h2>
-  <p class="lede">Seven dashed pinstripes; gutters half a nav button either side; one spacing unit, the nav button.</p>
+  <p class="lede">Seven dashed pinstripes (five on phones); gutters half a nav button either side; one spacing unit, the nav button.</p>
   <div class="grid-demo">
     <span style="left:4%"></span><span style="left:19.3%"></span><span style="left:34.7%"></span><span style="left:50%"></span><span style="left:65.3%"></span><span style="left:80.7%"></span><span style="left:96%"></span>
     <b style="left:4%">1</b><b style="left:19.3%">2</b><b style="left:34.7%">3</b><b style="left:50%">4</b><b style="left:65.3%">5</b><b style="left:80.7%">6</b><b style="left:96%">7</b>
@@ -222,6 +264,9 @@
       <tr><td>Device → button</td><td>one nav diameter (30)</td><td>case cards, desktop and tablet</td></tr>
       <tr><td>Card shadow</td><td><code>12px 12px 22px −6px rgba(0,0,0,.35)</code></td><td>45° down-right, every card (.6 on ink)</td></tr>
       <tr><td><code>--ease</code></td><td><code>cubic-bezier(.22,.61,.36,1)</code></td><td>hovers 0.25s · slides 0.5s · card unroll 0.84s</td></tr>
+      <tr><td>Landing · nav height</td><td>desktop and tablet</td><td>the left nav sits level with the top of the “I” on every page</td></tr>
+      <tr><td>Landing copy · phone</td><td>starts on pinstripe 2 and stops at the gutter between 4 and 5; breaks and button run 2 → 4</td><td>the bio is centred on the socials; the button is centred between the steps and the bottom nav</td></tr>
+      <tr><td>Portrait lattice</td><td>cell = column gap ÷ a multiple of 6</td><td>cell and block edges land on pinstripe centres</td></tr>
       <tr><td>Device hover</td><td>out 0.16s · back 0.34s</td><td>LiteLoad’s phone and portrait tablet</td></tr>
     </tbody>
   </table>
