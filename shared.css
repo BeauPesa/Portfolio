@@ -183,6 +183,7 @@ h1,h2,h3{
   align-items:center;
   gap:1.1rem;
 }
+@media (min-width: 721px){ #social-nav{ bottom: calc(2.5rem + 50px); } }   /* the whole rail sits 50px higher */
 #icon-nav{
   position:fixed;
   left: calc(var(--grid-inset) - 15px);

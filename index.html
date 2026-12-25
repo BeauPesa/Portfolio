@@ -640,7 +640,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   #social-nav{
     position:fixed;
     left: calc(var(--grid-inset) - 15px);
-    bottom: 2.5rem;
+    bottom: calc(2.5rem + 50px);   /* the whole rail sits 50px higher (phones override below) */
     z-index:10;
     display:flex;
     flex-direction:column;
@@ -992,7 +992,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     #intro h1{ font-size:clamp(2.3rem, 10.5vw, 3.4rem); font-weight:600; line-height:1.14; margin-bottom:1rem; }   /* three lines, so the ampersand keeps the size and stays inside the gutter */
     #intro br.mb{ display:inline; }
     /* three sections, spread down the screen with a Morse break between each: who + what, why, how */
-    #intro{ --pt:max(84px, calc(50svh - 271px - 10vw)); padding-top:var(--pt); padding-bottom:calc(6rem + 1svh); }   /* the bio is centred on the social icons (which sit at mid-height); never closer than 84px to the pill dots */
+    #intro{ --pt:max(84px, calc(50svh - 249px - 10vw)); padding-top:var(--pt); padding-bottom:calc(6rem + 1svh); }   /* the bio is centred on the social icons (which sit at mid-height); never closer than 84px to the pill dots */
     #intro{ --bg:2.1rem; }   /* the air above and below each Morse break: identical, so every break sits exactly halfway between its two sections */
     #intro > div:not(.hero-portrait){ align-self:stretch; display:flex; flex-direction:column; min-height:calc(100svh - var(--pt) - 46.8px - env(safe-area-inset-bottom, 0px)); }   /* reaches down to the top of the bottom nav */
     #intro .hero-c{ flex:1 1 auto; display:grid; grid-template-rows:auto 1fr auto 1fr auto 2fr; }   /* steps, [air], break, [air], button, [twice the air]: the break is exactly halfway between the steps and the button, and the button halfway between the steps and the bottom nav */
@@ -1021,6 +1021,18 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     #intro .hero-steps li, #intro .hero-steps li:first-child{ grid-template-columns:3rem 1fr; align-items:baseline; }
     #intro .step-num.badge-link{ grid-row:auto; margin-bottom:0; padding-bottom:0.25em; font-size:1.5rem; }
     #intro .step-h{ margin:0; font-weight:600; }
+  }
+
+  /* Desktop: three distinct sections, top to bottom. (1) who: the headline with its bio close beneath. (2) how: the three steps. (3) the way to the evidence: the button,
+     level with LinkedIn. The Morse breaks sit exactly halfway between their sections. The script after the hero sets the top and bottom padding. */
+  @media (min-width: 1000px){
+    #intro{ align-items:stretch; padding-top:max(40px, calc(13.2vh - 60px)); }
+    #intro > div:not(.hero-portrait){ align-self:stretch; display:grid; grid-template-rows:auto auto minmax(1.4rem, 1fr) auto minmax(1.4rem, 1fr) auto; grid-template-columns:minmax(0, 1fr); align-content:stretch; }
+    #intro .hero-steps{ display:contents; }
+    #intro .hero-bio{ margin-top:1.1rem; }
+    #intro .hero-steps .thread, #intro .hero-c .thread-c{ display:block; margin:0; width:calc(3 * var(--grid-gap)); align-self:center; }
+    #intro .hero-steps ol{ align-self:start; }
+    #intro .cta{ margin:0; align-self:end; justify-self:start; }
   }
 </style>
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var f=JSON.parse(sessionStorage.getItem('cardFlight')||'null');if(f&&f.id&&Date.now()-f.t<5000&&location.pathname.split('/').pop()===f.id+'.html')d.classList.add('flight');}catch(e){}setTimeout(function(){if(!(window.__siteReady>=2))d.classList.remove('js','flight');},2500);})();</script>
@@ -1136,6 +1148,21 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     </div>
   </div>
 </section>
+<script>
+/* Desktop hero: top padding puts the headline where the rail is pulled up to; bottom padding puts the "See the work" button level with LinkedIn. */
+(function(){
+  var intro = document.getElementById('intro');
+  function lay(){
+    if (!intro) return;
+    var li = document.querySelector('#social-nav a'), cta = intro.querySelector('.cta');
+    if (window.innerWidth < 1000 || !li || !cta){ intro.style.paddingTop = ''; intro.style.paddingBottom = ''; return; }
+    var r = li.getBoundingClientRect(), L = r.top + r.height / 2, h = cta.offsetHeight || 30;
+    intro.style.paddingTop = Math.max(40, 0.132 * window.innerHeight - 60) + 'px';
+    intro.style.paddingBottom = Math.max(24, window.innerHeight - L - h / 2) + 'px';
+  }
+  lay(); window.addEventListener('resize', lay);
+})();
+</script>
 
 <section id="liteload" class="case">
     <div class="case-card ll-card" id="to-liteload">
@@ -1721,7 +1748,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
   var VARS = { a:{fs:5, gap:[0.7,0.25], keep:1}, bold:{fs:7, gap:[0.7,0.25], keep:0.85}, bolder:{fs:10, gap:[0.7,0.25], keep:0.8}, airy:{fs:5, gap:[0.42,0.2], keep:1}, half:{fs:5, gap:[0.7,0.25], keep:0.5},
     air1:{fs:5, gap:[0.38,0.16], keep:1, al:0.8, br:0.05}, air2:{fs:5, gap:[0.3,0.12], keep:1, al:0.95, br:0.04}, air3:{fs:6, gap:[0.4,0.18], keep:0.85, al:0.62, br:0.04} };
   /* phone: a few of the squares twinkle like stars (a second, transparent canvas on top; nothing moves under reduced-motion) */
-  var SPARKS = [], spCv = null, spRaf = 0;
+  var SPARKS = [], ALLQ = [], spCv = null, spRaf = 0;
   function sparkle(Wc, Hc, dpr){
     cancelAnimationFrame(spRaf);
     if (!spCv){ spCv = document.createElement('canvas'); spCv.id = 'hero-sp'; spCv.setAttribute('aria-hidden', 'true'); spCv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none'; cv.parentNode.appendChild(spCv); }
@@ -1746,6 +1773,61 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     }
     if (still){ spRaf = 0; return; }   /* reduced motion: no twinkle at all */
     spRaf = requestAnimationFrame(frame);
+  }
+
+  /* An Easter egg, desktop and tablet only: now and then, roughly one square in twenty a cursor lands on answers with a green AutoCAD pickbox and crosshair, for as long as the cursor stays on it. Nothing at rest. */
+  var hsT = 0, hsCv = null, hsAll = [], hsCur = null, hsA = 0, hsRaf = 0, hsBound = false, hsDpr = 1, hsIn = -1, hsLastShow = 0;
+  var HS_ODDS = 0.05;
+  function hotspots(Wc, Hc, dpr){
+    hsDpr = dpr; hsAll = ALLQ.slice(); hsCur = null; hsIn = -1;
+    if (!hsCv){ hsCv = document.createElement('canvas'); hsCv.id = 'hero-hs'; hsCv.setAttribute('aria-hidden', 'true'); hsCv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none'; cv.parentNode.appendChild(hsCv); }
+    hsCv.width = Math.round(Wc * dpr); hsCv.height = Math.round(Hc * dpr);
+    hsA = 0; paintHot();
+    if (!hsBound){
+      hsBound = true;
+      /* phone: no hover, so a tap near a square has a one-in-four chance; the gizmo holds for a moment, then fades */
+      window.addEventListener('touchstart', function(e){
+        if (window.innerWidth > 720 || !hsAll.length || !e.touches.length || performance.now() - hsLastShow < 2000) return;
+        var r = hsCv.getBoundingClientRect(), x = e.touches[0].clientX - r.left, y = e.touches[0].clientY - r.top;
+        if (x < 0 || y < 0 || x > r.width || y > r.height) return;
+        var best = -1, bd = 16;
+        for (var i = 0; i < hsAll.length; i++){ var q = hsAll[i], d = Math.hypot(x - (q[0] + q[2] / 2), y - (q[1] + q[2] / 2)); if (d < bd){ bd = d; best = i; } }
+        if (best < 0 || Math.random() >= 0.25) return;
+        hsCur = hsAll[best]; hsLastShow = performance.now(); cancelAnimationFrame(hsRaf); hsRaf = requestAnimationFrame(tick);
+        clearTimeout(hsT); hsT = setTimeout(function(){ hsCur = null; cancelAnimationFrame(hsRaf); hsRaf = requestAnimationFrame(tick); }, 1400);
+      }, { passive: true });
+      window.addEventListener('mousemove', function(e){
+        if (window.innerWidth <= 720 || !hsAll.length) return;
+        var r = hsCv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        if (hsCur){   /* showing: stay on while the cursor is on (or right beside) that square */
+          if (x >= hsCur[0] - 8 && x <= hsCur[0] + hsCur[2] + 8 && y >= hsCur[1] - 8 && y <= hsCur[1] + hsCur[2] + 8) return;
+          hsCur = null; document.documentElement.style.cursor = ''; cancelAnimationFrame(hsRaf); hsRaf = requestAnimationFrame(tick); return;
+        }
+        var hit = -1;
+        for (var i = 0; i < hsAll.length; i++){ var q = hsAll[i]; if (x >= q[0] - 2 && x <= q[0] + q[2] + 2 && y >= q[1] - 2 && y <= q[1] + q[2] + 2){ hit = i; break; } }
+        if (hit === hsIn) return;
+        hsIn = hit;
+        if (hit >= 0 && performance.now() - hsLastShow > 2500 && Math.random() < HS_ODDS){   /* a roll each time the cursor enters a new square */
+          hsCur = hsAll[hit]; hsLastShow = performance.now(); document.documentElement.style.cursor = 'crosshair'; cancelAnimationFrame(hsRaf); hsRaf = requestAnimationFrame(tick);
+        }
+      }, { passive: true });
+    }
+  }
+  function tick(){
+    var target = hsCur ? 1 : 0; hsA += (target - hsA) * 0.35; if (Math.abs(target - hsA) < 0.02) hsA = target;
+    paintHot(); if (hsA !== target) hsRaf = requestAnimationFrame(tick);
+  }
+  var hsShown = null;
+  function paintHot(){
+    var c = hsCv.getContext('2d'), d = hsDpr; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, hsCv.width, hsCv.height);
+    var q = hsCur || hsShown; if (hsCur) hsShown = hsCur; if (!q || hsA <= 0) return;
+    var cx = q[0] + q[2] / 2, cy = q[1] + q[2] / 2, h = Math.max(q[2] / 2, 4) + 5, arm = h + 18, gap = h;
+    c.scale(d, d); c.lineWidth = 1;
+    var px = Math.round(cx * d) / d + 0.5 / d, py = Math.round(cy * d) / d + 0.5 / d;
+    c.strokeStyle = 'rgba(173,217,68,' + (0.55 * hsA).toFixed(2) + ')';
+    c.beginPath(); c.moveTo(px - arm, py); c.lineTo(px - gap, py); c.moveTo(px + gap, py); c.lineTo(px + arm, py); c.moveTo(px, py - arm); c.lineTo(px, py - gap); c.moveTo(px, py + gap); c.lineTo(px, py + arm); c.stroke();
+    c.strokeStyle = 'rgba(173,217,68,' + (0.95 * hsA).toFixed(2) + ')'; c.strokeRect(px - h, py - h, h * 2, h * 2);
+    c.fillStyle = 'rgba(173,217,68,' + (0.5 * hsA).toFixed(2) + ')'; c.fillRect(q[0], q[1], q[2], q[2]);
   }
   function drawMosaic(W, H, dpr){
     var V = VARS[VARI] || VARS.a, Wc = W / dpr, Hc = H / dpr, FS = V.fs, CAP = window.innerWidth <= 720 ? 242 : 190;   /* phone: white dots (the copy's own value), kept faint by the box opacity */
@@ -1785,7 +1867,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
     function clear(x, y){ var m = 1e9; for (var q = 0; q < rects.length; q++){ var r = rects[q], ddx = Math.max(r[0] - x, 0, x - r[2]), ddy = Math.max(r[1] - y, 0, y - r[3]); m = Math.min(m, Math.sqrt(ddx * ddx + ddy * ddy)); } var c = smooth(0, margin, m); return ph ? smooth(74, 104, y) : tp ? 0.3 + 0.7 * c : c; }   /* phone: nothing in the strip under the top nav */   /* phone: there is no clear band, so the face stays faintly behind the headline instead of being erased by it */
     var dmzX = inset + 5.5 * gapx - crc.left;   /* the DMZ: halfway between pinstripes 6 and 7, where the dot nav lives. The face thins out toward it and leaves only a few stragglers beyond */
     function dmz(x){ return ph ? 1 : 1 - 0.93 * smooth(dmzX - 0.55 * gapx, dmzX + 0.05 * gapx, x); }
-    SPARKS.length = 0;
+    SPARKS.length = 0; ALLQ.length = 0;
     ctx.save(); ctx.scale(dpr, dpr);
     var B = 6;   /* a block is 6 fine cells; it is cut into 1, 2, 3 or 6 cells a side */
     for (var bj = 0; bj * B < rows; bj++) for (var bi = 0; bi * B < cols; bi++){
@@ -1835,6 +1917,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
         if (ROUND){ ctx.beginPath(); ctx.arc(sx + sq / 2, sy + sq / 2, sq / 2, 0, 6.2832); ctx.fill(); }   /* ?round: the same cells, drawn as dots */
         else ctx.fillRect(sx, sy, sq, sq);
         if (ph && sq >= 2 && hash(fi + 61, fj + 43) < 0.02) SPARKS.push([sx, sy, sq]);
+        if (sq >= 2) ALLQ.push([sx, sy, sq]);
       }
     }
     /* one loose square on the lattice, mixed size and grey, never on a pinstripe */
@@ -1852,6 +1935,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
       var twp = Math.min(tav, Math.max(tav >= 2 ? 2 : 1, Math.round(tm * dpr))), tsp = Math.max(tlo, Math.min(thi - twp + 1, Math.round((txc - tm / 2) * dpr)));
       var ry = Math.round((tyc - tm / 2) * dpr) / dpr; ctx.fillRect(tsp / dpr, ry, twp / dpr, twp / dpr);
       if (ph && twp >= 2 && hash(tfi + 91, tfj + 33) < 0.09) SPARKS.push([tsp / dpr, ry, twp / dpr]);
+      if (twp >= 2) ALLQ.push([tsp / dpr, ry, twp / dpr]);
     }
     /* below the head: the same loose sprinkle that drifts above it (a few squares of mixed size, thinning out), so the field has no hard bottom edge */
     if (!ph){
@@ -1879,7 +1963,7 @@ html.ret-bg #bg-layer{ background-color: var(--ret-bg) !important; transition:no
       }
     }
     ctx.restore();
-    /* no sparkle: it failed the Allan Test */
+    hotspots(Wc, Hc, dpr);   /* the AutoCAD nod: now and then a square answers a hover (desktop) or a tap (phone) */
   }
 
   function draw(){
